@@ -1,0 +1,45 @@
+{
+  "html": "<section id=\"aarav-gupta\" class=\"unnumbered who\">\n<h1>Aarav Gupta</h1>\n<p>Software Engineer | Apple Platforms, Systems &amp; Mobile Security</p>\n<p><a href=\"https://aaravgupta.xyz\">aaravgupta.xyz</a> | <a href=\"mailto:agupta22_be24@thapar.edu\">agupta22_be24@thapar.edu</a> | <a href=\"https://linkedin.com/in/atpugvaraa\">linkedin.com/in/atpugvaraa</a> | <a href=\"https://github.com/atpugvaraa\">github.com/atpugvaraa</a></p>\n</section>\n<h2 id=\"education\">Education</h2>\n<section id=\"thapar-institute-of-engineering-and-technology\" class=\"unnumbered role\">\n<h3 class=\"unnumbered\">Thapar Institute of Engineering and Technology</h3>\n<p>Patiala, Punjab</p>\n<p>Bachelor of Engineering in Electronics and Communication</p>\n<p>Sep. 2024 – Sep. 2028 (expected)</p>\n</section>\n<ul>\n<li><p><strong>CGPA: 8.68 / 10.0</strong></p></li>\n</ul>\n<h2 id=\"experience\">Experience</h2>\n<section id=\"ios-security-research-intern\" class=\"unnumbered role\">\n<h3 class=\"unnumbered\">iOS Security Research Intern</h3>\n<p>May 2026 – Oct. 2026</p>\n<p>Undisclosed</p>\n<p>India (Remote)</p>\n</section>\n<ul>\n<li><p>Researched iOS security and built on-device tooling, reporting findings to senior researchers.</p></li>\n</ul>\n<section id=\"ios-team-intern-app-store-management\" class=\"unnumbered role\">\n<h3 class=\"unnumbered\">iOS Team Intern, App Store Management</h3>\n<p>Jun. 2026 – Aug. 2026</p>\n<p>Zyber | <a href=\"https://apps.apple.com/in/app/zyber-social-networking/id6762185716\">App Store</a></p>\n<p>India (Remote)</p>\n</section>\n<ul>\n<li><p>Own App Store builds and releases from 2.0.1 to 3.0.5, continuing after the internship; 6,100+ registered users.</p></li>\n<li><p>Fixed an iOS 27 launch crash flagged in App Review by adopting the UIScene lifecycle.</p></li>\n</ul>\n<section id=\"ios-development-lead-intern\" class=\"unnumbered role\">\n<h3 class=\"unnumbered\">iOS Development Lead (Intern)</h3>\n<p>Jan. 2026 – Jun. 2026</p>\n<p>ConnexAI (HealthPod)</p>\n<p>India (Remote)</p>\n</section>\n<ul>\n<li><p>Built the iOS app from scratch, owning architecture and weekly sprints through a 20-tester TestFlight beta.</p></li>\n<li><p>Refactored 25+ files to MVVM with Apple’s Observation framework; integrated 20+ REST API endpoints.</p></li>\n</ul>\n<section id=\"app-development-head\" class=\"unnumbered role\">\n<h3 class=\"unnumbered\">App Development Head</h3>\n<p>Sep. 2026 – Present</p>\n<p>Google Developer Groups, TIET | Spool</p>\n<p>Patiala, Punjab</p>\n</section>\n<ul>\n<li><p>Lead a 30-student team on Spool, an open-source design editor in Rust (GPUI), extending the figcraft engine.</p></li>\n<li><p>Added AI editing: an agent makes each requested change on its own branch, to compare side by side and merge.</p></li>\n<li><p>Teach the team app building, product management and designing for what end users expect.</p></li>\n</ul>\n<h2 id=\"open-source\">Open Source</h2>\n<div class=\"project\">\n<p><strong>Ora Browser</strong> | <em>Swift, SwiftUI, AppKit</em> | 2.2k-star macOS browser | <a href=\"https://github.com/the-ora/browser/pulls?q=is%3Apr+author%3Aatpugvaraa+is%3Amerged\">Merged PRs</a></p>\n</div>\n<ul>\n<li><p>Merged 7 PRs: macOS 14 WindowDragGesture backport, sandboxed extension imports, a favicon crash fix.</p></li>\n</ul>\n<h2 id=\"projects\">Projects</h2>\n<div class=\"project\">\n<p><strong>cisum</strong> | <em>Cross-platform music streaming client</em> | <a href=\"https://github.com/cisumapp/cisum\">GitHub</a> | <a href=\"https://testflight.apple.com/join/xDWsYvE1\">TestFlight</a></p>\n<p>2024 – Present</p>\n</div>\n<ul>\n<li><p>Cut skip latency from 1.2+ s to under 340 ms (156 ms cached) with launch warm-up and next-track pre-resolving.</p></li>\n<li><p>Rebuilt it as v2.0 on modular Swift packages and my own SDKs for iOS, macOS and Android; 300+ users.</p></li>\n</ul>\n<div class=\"project\">\n<p><strong>swan</strong> | <em>Swift for Android from one CLI</em> | <a href=\"https://github.com/atpugvaraa/swan\">GitHub</a></p>\n<p>Nov. 2026 – Present</p>\n</div>\n<ul>\n<li><p>Built a CLI that builds and runs Swift on Android, or inside desktop Java programs, with no Gradle project.</p></li>\n<li><p>Its build plugin turns a Swift class into a real Java subclass over JNI; tested in CI on macOS and Linux.</p></li>\n</ul>\n<div class=\"project\">\n<p><strong>swift.js</strong> | <em>SwiftUI to Next.js transpiler</em> | <a href=\"https://github.com/atpugvaraa/swift.js\">GitHub</a></p>\n<p>Dec. 2025 – Present</p>\n</div>\n<ul>\n<li><p>Transpiles SwiftUI to type-checked TSX, reporting unsupported code by line; its project generator is a CLI in Go.</p></li>\n</ul>\n<div class=\"project\">\n<p><strong>Saturnalia &amp; Helix</strong> | <em>Official iOS apps for TIET’s fests</em> | <a href=\"https://apps.apple.com/in/app/saturnalia-26/id6781696325\">App Store</a></p>\n<p>Nov. 2025 – Present</p>\n</div>\n<ul>\n<li><p>Published the 2025 and 2026 Saturnalia apps on the App Store (1,800+ and 2,600+ downloads).</p></li>\n<li><p>Wrote most of the 2026 Swift/KMP prototype, then Sign in with Apple and iOS fixes in the team’s Expo app.</p></li>\n<li><p>Added Helix 26’s chatbot, fixed its broken React Native iOS build and published it to the App Store.</p></li>\n</ul>\n<div class=\"project\">\n<p><strong>hosmas</strong> | <em>Unified campus services mobile client</em> | <a href=\"https://github.com/atpugvaraa/hosmas\">GitHub</a></p>\n<p>Aug. 2026 – Present</p>\n</div>\n<ul>\n<li><p>Mapped the FretBox and HungerBox APIs and combined both services in one native SwiftUI client.</p></li>\n</ul>\n<h2 id=\"technical-skills\">Technical Skills</h2>\n<div class=\"skill\">\n<p><strong>Languages:</strong> Swift, Objective-C, C, Rust, TypeScript, Kotlin, Java, Go, ARM Assembly</p>\n</div>\n<div class=\"skill\">\n<p><strong>Apple Platforms:</strong> SwiftUI, UIKit, AppKit, Observation, AVFoundation, Swift Concurrency, MVVM</p>\n</div>\n<div class=\"skill\">\n<p><strong>Security &amp; RE:</strong> iOS Internals, WebKit/JSC, API &amp; App Reverse Engineering, Proxyman, Hopper, reFlutter</p>\n</div>\n<div class=\"skill\">\n<p><strong>Shipping:</strong> Xcode, Git, SPM, TestFlight, App Store Connect, REST APIs, React Native (Expo), KMP</p>\n</div>\n",
+  "roles": [
+    {
+      "title": "iOS Security Research Intern",
+      "dates": "May 2026 – Oct. 2026",
+      "company": "Undisclosed",
+      "place": "India (Remote)",
+      "points": [
+        "Researched iOS security and built on-device tooling, reporting findings to senior researchers."
+      ]
+    },
+    {
+      "title": "iOS Team Intern, App Store Management",
+      "dates": "Jun. 2026 – Aug. 2026",
+      "company": "Zyber",
+      "place": "India (Remote)",
+      "points": [
+        "Own App Store builds and releases from 2.0.1 to 3.0.5, continuing after the internship; 6,100+ registered users.",
+        "Fixed an iOS 27 launch crash flagged in App Review by adopting the UIScene lifecycle."
+      ]
+    },
+    {
+      "title": "iOS Development Lead (Intern)",
+      "dates": "Jan. 2026 – Jun. 2026",
+      "company": "ConnexAI (HealthPod)",
+      "place": "India (Remote)",
+      "points": [
+        "Built the iOS app from scratch, owning architecture and weekly sprints through a 20-tester TestFlight beta.",
+        "Refactored 25+ files to MVVM with Apple’s Observation framework; integrated 20+ REST API endpoints."
+      ]
+    },
+    {
+      "title": "App Development Head",
+      "dates": "Sep. 2026 – Present",
+      "company": "Google Developer Groups, TIET",
+      "place": "Patiala, Punjab",
+      "points": [
+        "Lead a 30-student team on Spool, an open-source design editor in Rust (GPUI), extending the figcraft engine.",
+        "Added AI editing: an agent makes each requested change on its own branch, to compare side by side and merge.",
+        "Teach the team app building, product management and designing for what end users expect."
+      ]
+    }
+  ]
+}

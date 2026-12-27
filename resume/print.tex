@@ -1,0 +1,24 @@
+% How the PDF looks. The words are in resume.tex.
+\documentclass[letterpaper,11pt]{article}
+\usepackage[left=0.5in,right=0.5in,top=0.42in,bottom=0.35in]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,
+  SmallCapsFont=lmromancaps10-regular.otf]
+\usepackage{titlesec,enumitem}
+\usepackage[hidelinks,pdftitle={Aarav Gupta, Resume},pdfauthor={Aarav Gupta}]{hyperref}
+\pagestyle{empty}
+\raggedright
+\setlength{\parindent}{0pt}
+\urlstyle{same}
+
+\titleformat{\section}{\scshape\large}{}{0em}{}[{\titlerule}]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+\setlist[itemize]{leftmargin=0.4in,labelsep=0.08in,topsep=1pt,itemsep=0pt,parsep=0pt,partopsep=0pt,
+  label={\raisebox{0.15ex}{\scriptsize\textbullet}},before=\small,after=\vspace{2.5pt}}
+
+\newcommand{\resumeHeader}[3]{\begin{center}{\Huge\bfseries #1}\\[3pt]{\small #2\\[2pt] #3}\end{center}\vspace{-8pt}}
+\newcommand{\resumeLine}[2]{\hspace*{0.15in}\makebox[\dimexpr\textwidth-0.25in][s]{#1\hfill #2}\par}
+\newcommand{\resumeRole}[4]{\resumeLine{\textbf{#1}}{#2}\resumeLine{\small\textit{#3}}{\small\textit{#4}}}
+\newcommand{\resumeProject}[2]{\resumeLine{\small #1}{\small #2}}
+\newcommand{\resumeLink}[2]{\href{#1}{\underline{#2}}}
+\newcommand{\resumeSkill}[2]{\hspace*{0.15in}{\small\makebox[1.32in][l]{\textbf{#1:}}#2}\par}

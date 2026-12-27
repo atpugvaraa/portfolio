@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "resume": "bun resume/build.ts"
   },
   "dependencies": {
     "@fontsource-variable/anybody": "^6.0.1",

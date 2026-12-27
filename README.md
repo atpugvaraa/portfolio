@@ -24,3 +24,14 @@ Without a `DATABASE_URL` it uses a local database in `.data`. To change a page, 
 
 > [!NOTE]
 > Library imports aren't in the released swift.js yet, so for now that last command needs my development build.
+
+## Update my resume
+
+Change the words in `resume/resume.tex`, then:
+
+```sh
+brew install tectonic pandoc # once
+bun run resume
+```
+
+That makes the PDF, Word and plain text files, the [/resume](https://aaravgupta.xyz/resume) page, and the experience on the other pages, all from the same LaTeX. How the PDF looks is in `resume/print.tex`.

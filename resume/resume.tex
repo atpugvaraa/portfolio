@@ -1,0 +1,90 @@
+% My resume. Change the words here, then run: bun run resume
+\input{print.tex}
+\begin{document}
+
+\resumeHeader{Aarav Gupta}
+  {Software Engineer | Apple Platforms, Systems \& Mobile Security}
+  {\href{https://aaravgupta.xyz}{aaravgupta.xyz} |
+   \href{mailto:agupta22_be24@thapar.edu}{agupta22\_be24@thapar.edu} |
+   \href{https://linkedin.com/in/atpugvaraa}{linkedin.com/in/atpugvaraa} |
+   \href{https://github.com/atpugvaraa}{github.com/atpugvaraa}}
+
+\section{Education}
+\resumeRole{Thapar Institute of Engineering and Technology}{Patiala, Punjab}
+  {Bachelor of Engineering in Electronics and Communication}{Sep. 2024 -- Sep. 2028 (expected)}
+\begin{itemize}
+  \item \textbf{CGPA: 8.68 / 10.0}
+\end{itemize}
+
+\section{Experience}
+\resumeRole{iOS Security Research Intern}{May 2026 -- Oct. 2026}
+  {Undisclosed}{India (Remote)}
+\begin{itemize}
+  \item Researched iOS security and built on-device tooling, reporting findings to senior researchers.
+\end{itemize}
+
+\resumeRole{iOS Team Intern, App Store Management}{Jun. 2026 -- Aug. 2026}
+  {Zyber | \resumeLink{https://apps.apple.com/in/app/zyber-social-networking/id6762185716}{App Store}}{India (Remote)}
+\begin{itemize}
+  \item Own App Store builds and releases from 2.0.1 to 3.0.5, continuing after the internship; 6,100+ registered users.
+  \item Fixed an iOS 27 launch crash flagged in App Review by adopting the UIScene lifecycle.
+\end{itemize}
+
+\resumeRole{iOS Development Lead (Intern)}{Jan. 2026 -- Jun. 2026}
+  {ConnexAI (HealthPod)}{India (Remote)}
+\begin{itemize}
+  \item Built the iOS app from scratch, owning architecture and weekly sprints through a 20-tester TestFlight beta.
+  \item Refactored 25+ files to MVVM with Apple's Observation framework; integrated 20+ REST API endpoints.
+\end{itemize}
+
+\resumeRole{App Development Head}{Sep. 2026 -- Present}
+  {Google Developer Groups, TIET | Spool}{Patiala, Punjab}
+\begin{itemize}
+  \item Lead a 30-student team on Spool, an open-source design editor in Rust (GPUI), extending the figcraft engine.
+  \item Added AI editing: an agent makes each requested change on its own branch, to compare side by side and merge.
+  \item Teach the team app building, product management and designing for what end users expect.
+\end{itemize}
+
+\section{Open Source}
+\resumeProject{\textbf{Ora Browser} | \textit{Swift, SwiftUI, AppKit} | 2.2k-star macOS browser | \resumeLink{https://github.com/the-ora/browser/pulls?q=is\%3Apr+author\%3Aatpugvaraa+is\%3Amerged}{Merged PRs}}{}
+\begin{itemize}
+  \item Merged 7 PRs: macOS 14 WindowDragGesture backport, sandboxed extension imports, a favicon crash fix.
+\end{itemize}
+
+\section{Projects}
+\resumeProject{\textbf{cisum} | \textit{Cross-platform music streaming client} | \resumeLink{https://github.com/cisumapp/cisum}{GitHub} | \resumeLink{https://testflight.apple.com/join/xDWsYvE1}{TestFlight}}{2024 -- Present}
+\begin{itemize}
+  \item Cut skip latency from 1.2+ s to under 340 ms (156 ms cached) with launch warm-up and next-track pre-resolving.
+  \item Rebuilt it as v2.0 on modular Swift packages and my own SDKs for iOS, macOS and Android; 300+ users.
+\end{itemize}
+
+\resumeProject{\textbf{swan} | \textit{Swift for Android from one CLI} | \resumeLink{https://github.com/atpugvaraa/swan}{GitHub}}{Nov. 2026 -- Present}
+\begin{itemize}
+  \item Built a CLI that builds and runs Swift on Android, or inside desktop Java programs, with no Gradle project.
+  \item Its build plugin turns a Swift class into a real Java subclass over JNI; tested in CI on macOS and Linux.
+\end{itemize}
+
+\resumeProject{\textbf{swift.js} | \textit{SwiftUI to Next.js transpiler} | \resumeLink{https://github.com/atpugvaraa/swift.js}{GitHub}}{Dec. 2025 -- Present}
+\begin{itemize}
+  \item Transpiles SwiftUI to type-checked TSX, reporting unsupported code by line; its project generator is a CLI in Go.
+\end{itemize}
+
+\resumeProject{\textbf{Saturnalia \& Helix} | \textit{Official iOS apps for TIET's fests} | \resumeLink{https://apps.apple.com/in/app/saturnalia-26/id6781696325}{App Store}}{Nov. 2025 -- Present}
+\begin{itemize}
+  \item Published the 2025 and 2026 Saturnalia apps on the App Store (1,800+ and 2,600+ downloads).
+  \item Wrote most of the 2026 Swift/KMP prototype, then Sign in with Apple and iOS fixes in the team's Expo app.
+  \item Added Helix 26's chatbot, fixed its broken React Native iOS build and published it to the App Store.
+\end{itemize}
+
+\resumeProject{\textbf{hosmas} | \textit{Unified campus services mobile client} | \resumeLink{https://github.com/atpugvaraa/hosmas}{GitHub}}{Aug. 2026 -- Present}
+\begin{itemize}
+  \item Mapped the FretBox and HungerBox APIs and combined both services in one native SwiftUI client.
+\end{itemize}
+
+\section{Technical Skills}
+\resumeSkill{Languages}{Swift, Objective-C, C, Rust, TypeScript, Kotlin, Java, Go, ARM Assembly}
+\resumeSkill{Apple Platforms}{SwiftUI, UIKit, AppKit, Observation, AVFoundation, Swift Concurrency, MVVM}
+\resumeSkill{Security \& RE}{iOS Internals, WebKit/JSC, API \& App Reverse Engineering, Proxyman, Hopper, reFlutter}
+\resumeSkill{Shipping}{Xcode, Git, SPM, TestFlight, App Store Connect, REST APIs, React Native (Expo), KMP}
+
+\end{document}

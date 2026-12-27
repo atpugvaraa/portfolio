@@ -1,0 +1,97 @@
+Aarav Gupta
+
+Software Engineer | Apple Platforms, Systems & Mobile Security
+
+aaravgupta.xyz | agupta22_be24@thapar.edu | linkedin.com/in/atpugvaraa | github.com/atpugvaraa
+
+Education
+
+Thapar Institute of Engineering and Technology
+
+Bachelor of Engineering in Electronics and Communication | Sep. 2024 – Sep. 2028 (expected) | Patiala, Punjab
+
+- CGPA: 8.68 / 10.0
+
+Experience
+
+iOS Security Research Intern
+
+Undisclosed | India (Remote) | May 2026 – Oct. 2026
+
+- Researched iOS security and built on-device tooling, reporting findings to senior researchers.
+
+iOS Team Intern, App Store Management
+
+Zyber | App Store | India (Remote) | Jun. 2026 – Aug. 2026
+
+- Own App Store builds and releases from 2.0.1 to 3.0.5, continuing after the internship; 6,100+ registered users.
+
+- Fixed an iOS 27 launch crash flagged in App Review by adopting the UIScene lifecycle.
+
+iOS Development Lead (Intern)
+
+ConnexAI (HealthPod) | India (Remote) | Jan. 2026 – Jun. 2026
+
+- Built the iOS app from scratch, owning architecture and weekly sprints through a 20-tester TestFlight beta.
+
+- Refactored 25+ files to MVVM with Apple’s Observation framework; integrated 20+ REST API endpoints.
+
+App Development Head
+
+Google Developer Groups, TIET | Spool | Patiala, Punjab | Sep. 2026 – Present
+
+- Lead a 30-student team on Spool, an open-source design editor in Rust (GPUI), extending the figcraft engine.
+
+- Added AI editing: an agent makes each requested change on its own branch, to compare side by side and merge.
+
+- Teach the team app building, product management and designing for what end users expect.
+
+Open Source
+
+Ora Browser | Swift, SwiftUI, AppKit | 2.2k-star macOS browser | Merged PRs
+
+- Merged 7 PRs: macOS 14 WindowDragGesture backport, sandboxed extension imports, a favicon crash fix.
+
+Projects
+
+cisum | Cross-platform music streaming client | GitHub | TestFlight
+
+2024 – Present
+
+- Cut skip latency from 1.2+ s to under 340 ms (156 ms cached) with launch warm-up and next-track pre-resolving.
+
+- Rebuilt it as v2.0 on modular Swift packages and my own SDKs for iOS, macOS and Android; 300+ users.
+
+swan | Swift for Android from one CLI | GitHub
+
+Nov. 2026 – Present
+
+- Built a CLI that builds and runs Swift on Android, or inside desktop Java programs, with no Gradle project.
+
+- Its build plugin turns a Swift class into a real Java subclass over JNI; tested in CI on macOS and Linux.
+
+swift.js | SwiftUI to Next.js transpiler | GitHub
+
+Dec. 2025 – Present
+
+- Transpiles SwiftUI to type-checked TSX, reporting unsupported code by line; its project generator is a CLI in Go.
+
+Saturnalia & Helix | Official iOS apps for TIET’s fests | App Store
+
+Nov. 2025 – Present
+
+- Published the 2025 and 2026 Saturnalia apps on the App Store (1,800+ and 2,600+ downloads).
+
+- Wrote most of the 2026 Swift/KMP prototype, then Sign in with Apple and iOS fixes in the team’s Expo app.
+
+- Added Helix 26’s chatbot, fixed its broken React Native iOS build and published it to the App Store.
+
+hosmas | Unified campus services mobile client | GitHub
+
+Aug. 2026 – Present
+
+- Mapped the FretBox and HungerBox APIs and combined both services in one native SwiftUI client.
+
+Technical Skills
+
+Languages: Swift, Objective-C, C, Rust, TypeScript, Kotlin, Java, Go, ARM Assembly Apple Platforms: SwiftUI, UIKit, AppKit, Observation, AVFoundation, Swift Concurrency, MVVM Security & RE: iOS Internals, WebKit/JSC, API & App Reverse Engineering, Proxyman, Hopper, reFlutter Shipping: Xcode, Git, SPM, TestFlight, App Store Connect, REST APIs, React Native (Expo), KMP

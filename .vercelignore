@@ -9,6 +9,7 @@ next-env.d.ts
 
 # The Swift is turned into src/app and src/views before it ships.
 Sources
+/resume
 Package.swift
 .build
 *.tsbuildinfo
