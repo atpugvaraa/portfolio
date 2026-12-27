@@ -128,19 +128,11 @@ export class Crew {
     }
     const look = isWalking ? worker.way : 0;
     const isHappy = worker.job === "wave" || n % 38 < 3;
-    for (const eye of [4, 9]) {
-      const at = x + eye + look;
-      if (isHappy && !this.panic) {
-        this.dot(at, y + 4, "e");
-        this.dot(at - 1, y + 5, "e");
-        this.dot(at + 1, y + 5, "e");
-      } else {
-        this.dot(at, y + 4, "e", 1, 2);
-      }
+    if (this.panic) {
+      this.drawFear(x, y, look, n);
+    } else {
+      this.drawFace(x, y, look, isHappy);
     }
-    this.dot(x + 6 + look, y + 7, "e", 2, 1);
-    this.dot(x + 5 + look, y + 6, "e");
-    this.dot(x + 8 + look, y + 6, "e");
     const isUp = worker.job === "carry" || this.panic;
     const isWaving = worker.job === "wave" && n % 6 < 3;
     const isSwinging = worker.job === "hammer" && n % 8 < 4;
@@ -176,6 +168,31 @@ export class Crew {
         }
       }
     }
+  }
+  drawFace(x: number, y: number, look: number, isHappy: boolean) {
+    for (const eye of [4, 9]) {
+      const at = x + eye + look;
+      if (isHappy) {
+        this.dot(at, y + 4, "e");
+        this.dot(at - 1, y + 5, "e");
+        this.dot(at + 1, y + 5, "e");
+      } else {
+        this.dot(at, y + 4, "e", 1, 2);
+      }
+    }
+    this.dot(x + 6 + look, y + 7, "e", 2, 1);
+    this.dot(x + 5 + look, y + 6, "e");
+    this.dot(x + 8 + look, y + 6, "e");
+  }
+  drawFear(x: number, y: number, look: number, n: number) {
+    for (const eye of [3, 9]) {
+      this.dot(x + eye + look, y + 3, "t", 2, 3);
+      this.dot(x + eye + look + (look > 0 ? 1 : 0), y + 4, "e", 1, 1);
+    }
+    this.dot(x + 6 + look, y + 6, "e", 2, n % 4 < 2 ? 3 : 2);
+    const drop = n % 4;
+    this.dot(x - 1 - drop, y - 1 - drop, "t");
+    this.dot(x + 14 + drop, y - 1 - drop, "t");
   }
   draw() {
     this.pen.clearRect(0, 0, this.width, this.height);

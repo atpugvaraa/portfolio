@@ -117,19 +117,11 @@ final class Crew {
         // Eyes look where they are going. Every so often they close into a happy squint.
         let look = isWalking ? worker.way : 0.0
         let isHappy = worker.job == "wave" || n % 38 < 3
-        for eye in [4.0, 9.0] {
-            let at = x + eye + look
-            if isHappy && !panic {
-                dot(at, y + 4, "e")
-                dot(at - 1, y + 5, "e")
-                dot(at + 1, y + 5, "e")
-            } else {
-                dot(at, y + 4, "e", 1, 2)
-            }
+        if panic {
+            drawFear(x: x, y: y, look: look, n: n)
+        } else {
+            drawFace(x: x, y: y, look: look, isHappy: isHappy)
         }
-        dot(x + 6 + look, y + 7, "e", 2, 1)
-        dot(x + 5 + look, y + 6, "e")
-        dot(x + 8 + look, y + 6, "e")
 
         let isUp = worker.job == "carry" || panic
         let isWaving = worker.job == "wave" && n % 6 < 3
@@ -159,6 +151,34 @@ final class Crew {
                 }
             }
         }
+    }
+
+    private func drawFace(x: Double, y: Double, look: Double, isHappy: Bool) {
+        for eye in [4.0, 9.0] {
+            let at = x + eye + look
+            if isHappy {
+                dot(at, y + 4, "e")
+                dot(at - 1, y + 5, "e")
+                dot(at + 1, y + 5, "e")
+            } else {
+                dot(at, y + 4, "e", 1, 2)
+            }
+        }
+        dot(x + 6 + look, y + 7, "e", 2, 1)
+        dot(x + 5 + look, y + 6, "e")
+        dot(x + 8 + look, y + 6, "e")
+    }
+
+    /// Wide eyes, a screaming mouth, and sweat flying off.
+    private func drawFear(x: Double, y: Double, look: Double, n: Int) {
+        for eye in [3.0, 9.0] {
+            dot(x + eye + look, y + 3, "t", 2, 3)
+            dot(x + eye + look + (look > 0 ? 1 : 0), y + 4, "e", 1, 1)
+        }
+        dot(x + 6 + look, y + 6, "e", 2, n % 4 < 2 ? 3 : 2)
+        let drop = Double(n % 4)
+        dot(x - 1 - drop, y - 1 - drop, "t")
+        dot(x + 14 + drop, y - 1 - drop, "t")
     }
 
     private func draw() {
