@@ -3,71 +3,34 @@
 import { Record } from "@/views/Record";
 
 export type AppIcon = {
-  id: string;
   name: string;
-  url: string;
   icon: string;
   isCut: boolean;
+  url: string | null;
 };
 export const AppIcon = (init: {
-  id: string;
   name: string;
-  url: string;
   icon: string;
   isCut?: boolean;
-}): AppIcon => ({ isCut: false, ...init });
+  url?: string | null;
+}): AppIcon => ({ isCut: false, url: null, ...init });
 export type Research = { name: string; url: string; text: string };
 export const Research = (init: {
   name: string;
   url: string;
   text: string;
 }): Research => ({ ...init });
-const apps = [
-  AppIcon({
-    id: "cisum",
-    name: "cisum",
-    url: "https://cisum.studio",
-    icon: "/icons/cisum.jpg",
-  }),
-  AppIcon({
-    id: "bookmarkd",
-    name: "Bookmarkd",
-    url: "https://github.com/atpugvaraa/Bookmarkd",
-    icon: "/icons/bookmarkd.png",
-    isCut: true,
-  }),
-  AppIcon({
-    id: "ringo",
-    name: "ringo",
-    url: "https://github.com/atpugvaraa/ringo",
-    icon: "/icons/ringo.png",
-  }),
-  AppIcon({
-    id: "venn",
-    name: "Venn",
-    url: "https://github.com/atpugvaraa/Venn",
-    icon: "/icons/venn.png",
-    isCut: true,
-  }),
-  AppIcon({
-    id: "weate",
-    name: "We-Ate",
-    url: "https://github.com/atpugvaraa/We-Ate",
-    icon: "/icons/we-ate.png",
-  }),
-  AppIcon({
-    id: "armd",
-    name: "ARMd",
-    url: "https://github.com/atpugvaraa/ARMd",
-    icon: "/icons/armd.png",
-  }),
-  AppIcon({
-    id: "desarray",
-    name: "desarray",
-    url: "https://github.com/atpugvaraa/desarray",
-    icon: "/icons/desarray.png",
-  }),
+export const apps = [
+  AppIcon({ name: "cisum", icon: "cisum.jpg", url: "https://cisum.studio" }),
+  AppIcon({ name: "Bookmarkd", icon: "bookmarkd.png", isCut: true }),
+  AppIcon({ name: "ringo", icon: "ringo.png" }),
+  AppIcon({ name: "Venn", icon: "venn.png", isCut: true }),
+  AppIcon({ name: "We-Ate", icon: "we-ate.png" }),
+  AppIcon({ name: "ARMd", icon: "armd.png" }),
+  AppIcon({ name: "desarray", icon: "desarray.png" }),
 ];
+export const pixelsSource =
+  'let apps = [\n    AppIcon(name: "cisum", icon: "cisum.jpg", url: "https:\/\/cisum.studio"),\n    AppIcon(name: "Bookmarkd", icon: "bookmarkd.png", isCut: true),\n    AppIcon(name: "ringo", icon: "ringo.png"),\n    AppIcon(name: "Venn", icon: "venn.png", isCut: true),\n    AppIcon(name: "We-Ate", icon: "we-ate.png"),\n    AppIcon(name: "ARMd", icon: "armd.png"),\n    AppIcon(name: "desarray", icon: "desarray.png"),\n]\n\nstruct Pixels: View {\n    var body: some View {\n        VStack {\n            Text("Aarav\\nGupta")\n                .html("h1", ["data-id": "name"])\n            Text("I build for Apple platforms, and learn how they break.")\n                .html("p", ["data-id": "line"])\n            Links()\n            MadeWith()\n            HStack {\n                ForEach(apps, id: \\.name) { app in\n                    AppLink(app: app)\n                }\n                Button("Shake them") {}\n                    .html("button", id: "shake")\n            }\n            .html("nav", class: "apps", ["data-id": "apps", "aria-label": "Apps"])\n            Record()\n        }\n        .html("section", id: "pixels", class: "layer pixels")\n    }\n}';
 const research = [
   Research({
     name: "pois0nSword",
@@ -97,27 +60,55 @@ export const Pixels = () => {
       <p data-id={"line"}>
         {"I build for Apple platforms, and learn how they break."}
       </p>
-      <nav className={"links"} aria-label={"More about me"}>
-        <a href={"/work"}>{"All my work"}</a>
-        <a href={"https://github.com/atpugvaraa"}>{"GitHub"}</a>
-        <a href={"https://www.linkedin.com/in/atpugvaraa"}>{"LinkedIn"}</a>
-        <a href={"https://x.com/atpugvaraa"}>{"X"}</a>
-      </nav>
-      <p className={"made"}>
-        {"Every page here is SwiftUI, turned into a website by "}
-        <a href={"https://github.com/atpugvaraa/swift.js"}>{"swift.js"}</a>
-        {", which I made"}
-      </p>
+      <Links />
+      <MadeWith />
       <nav className={"apps"} data-id={"apps"} aria-label={"Apps"}>
         {apps.map((app) => (
-          <a key={app.id} href={app.url} data-id={app.id}>
-            <img src={app.icon} className={app.isCut ? "cut" : ""} alt={""} />
-            {app.name}
-          </a>
+          <AppLink key={app.name} app={app} />
         ))}
+        <button id={"shake"} onClick={() => {}}>
+          {"Shake them"}
+        </button>
       </nav>
       <Record />
     </section>
+  );
+};
+
+export const Links = () => {
+  return (
+    <nav className={"links"} aria-label={"More about me"}>
+      <a href={"/work"}>{"All my work"}</a>
+      <a href={"https://github.com/atpugvaraa"}>{"GitHub"}</a>
+      <a href={"https://www.linkedin.com/in/atpugvaraa"}>{"LinkedIn"}</a>
+      <a href={"https://x.com/atpugvaraa"}>{"X"}</a>
+    </nav>
+  );
+};
+
+export const MadeWith = () => {
+  return (
+    <p className={"made"}>
+      {"Every page here is SwiftUI, turned into a website by "}
+      <a href={"https://github.com/atpugvaraa/swift.js"}>{"swift.js"}</a>
+      {", which I made"}
+    </p>
+  );
+};
+
+export const AppLink = ({ app }: { app: AppIcon }) => {
+  return (
+    <a
+      href={app.url ?? `https://github.com/atpugvaraa/${app.name}`}
+      data-id={app.name}
+    >
+      <img
+        src={`/icons/${app.icon}`}
+        className={app.isCut ? "cut" : ""}
+        alt={""}
+      />
+      <span>{app.name}</span>
+    </a>
   );
 };
 

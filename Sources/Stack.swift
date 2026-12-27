@@ -41,35 +41,22 @@ func startStack() {
     if stack == nil { stack = Stack() }
 }
 
-private func keyword(_ text: String) -> String { "<span class=\"k\">\(text)</span>" }
-private func type(_ text: String) -> String { "<span class=\"t\">\(text)</span>" }
-private func quoted(_ text: String) -> String { "<span class=\"s\">\"\(text)\"</span>" }
-private func tagged(_ id: String, _ text: String) -> String { "<span data-id=\"\(id)\">\(text)</span>" }
-private func icon(_ id: String, _ name: String) -> String { tagged(id, "\(type("AppIcon"))(\(quoted(name)))") }
-
-/// The Code layer. Each tagged piece shares its id with the element it describes.
+/// The Code layer: the front page's own Swift, coloured in. Each tagged piece shares its id with the element it makes.
 private func codeLayer() -> String {
-    """
-    \(keyword("struct")) \(type("HomePage")): \(type("View")) {
-      \(keyword("var")) body: \(keyword("some")) \(type("View")) {
-        \(type("VStack"))(alignment: .leading) {
-          \(tagged("name", "\(type("Text"))(\(quoted("Aarav\\nGupta")))"))
-            .font(.largeTitle)
-          \(tagged("line", "\(type("Text"))(\(quoted("I build for Apple platforms…")))"))
-          \(type("Spacer"))()
-          \(tagged("apps", "\(type("HStack")) {"))
-            \(icon("cisum", "cisum"))
-            \(icon("bookmarkd", "Bookmarkd"))
-            \(icon("ringo", "ringo"))
-            \(icon("venn", "Venn"))
-            \(icon("weate", "We-Ate"))
-            \(icon("armd", "ARMd"))
-            \(icon("desarray", "desarray"))
-          }
-        }
-      }
+    let words = window.RegExp("(\"(?:[^\"\\\\]|\\\\.)*\")|\\b(struct|var|let|some|in|true)\\b|\\b([A-Z]\\w*)\\b", "g")
+    let lines = Array(JS(pixelsSource).split("\n")).map { (line: JS) in
+        let text = String(line)
+        let code = String(line.trimStart())
+        let indent = String(line).count - code.count
+        let coloured = String(line.trimStart().replace(words, { (word: JS, quote: JS, keyword: JS) in
+            "<span class=\"\(quote != nil ? "s" : keyword != nil ? "k" : "t")\">\(String(word))</span>"
+        }))
+        let app = apps.first { text.contains("name: \"\($0.name)\"") }
+        let id = app?.name ?? (code.hasPrefix("Text(\"Aarav") ? "name" : code.hasPrefix("Text(\"I build") ? "line" : code.hasPrefix("HStack") ? "apps" : "")
+        let piece = id.isEmpty ? coloured : "<span data-id=\"\(id)\">\(coloured)</span>"
+        return "<span class=\"row\">\(String(JS(" ").repeat(indent)))\(piece)</span>"
     }
-    """
+    return lines.joined(separator: "")
 }
 
 /// Position inside its layer, ignoring every transform.
@@ -119,6 +106,7 @@ final class Stack {
     private let crew = Crew()
     private let tape = Tape()
     private let memory = Memory()
+    private let gravity = Gravity()
 
     // `pull` 0 is the flat page, 1 is fully apart. `depth` 0 shows the stack, 1 to 4 travel into it.
     // `crash` 1 is wreckage.
@@ -221,6 +209,7 @@ final class Stack {
         held.moved = max(held.moved, hypot(dx, dy))
         if held.moved >= 6 {
             stage.classList.add("held")
+            gravity.tidy()
             held.speed = (x - held.lastX) / max(1, time - held.lastTime)
             held.lastX = x
             held.lastTime = time
@@ -254,12 +243,7 @@ final class Stack {
             return
         }
         // Swallow the click that ends a drag, so letting go over an app never opens it.
-        let swallow = JS({ (click: JS) in
-            click.preventDefault()
-            click.stopPropagation()
-        })
-        window.addEventListener("click", swallow, capture: true, once: true)
-        window.setTimeout({ window.removeEventListener("click", swallow, true) }, 0)
+        swallowClick()
         if held.isOpen && held.depth >= 1 {
             let next = (held.depth + clamp((depth.target - held.depth) * 1.8, -1, 1)).rounded()
             travel(to: isCancelled ? held.depth : next)
@@ -299,6 +283,7 @@ final class Stack {
     private func open(_ next: Bool) {
         isOpen = next
         let rest = restingTurn()
+        if next { gravity.tidy() }
         pull.go(to: next ? 1 : 0)
         if !next { depth.go(to: 0) }
         yaw.go(to: next ? rest.yaw * side : 0)
@@ -359,6 +344,8 @@ final class Stack {
     // MARK: Drawing
 
     private func measure() {
+        // Layers out of sight aren't laid out, and would measure as nothing
+        for layer in layers { layer.style.display = "" }
         width = Double(window.innerWidth)
         height = Double(window.innerHeight)
         camera.aspect = JS(width / height)
@@ -371,6 +358,7 @@ final class Stack {
         for mask in masks { mask.scale.set(width, height, 1) }
 
         document.documentElement.style.setProperty("--pull", 0)
+        gravity.measure()
         views.replaceChildren()
         strands = []
         for element in Array(pixels.querySelectorAll("[data-id]")) {

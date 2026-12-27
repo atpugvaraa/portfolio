@@ -119,7 +119,7 @@ private func spot(_ piece: JS) -> Spot {
 /// Switches the front page between its two layouts and slides every piece from where it is now to where it goes.
 private func rearrange(_ music: Bool) {
     if document.body.classList.contains("music") == JS(music) { return }
-    let pieces = Array(document.querySelectorAll("#pixels>h1,#pixels>p,#pixels>.links,#pixels>.apps>a"))
+    let pieces = Array(document.querySelectorAll("#pixels>h1,#pixels>p,#pixels>.links,#pixels>.apps>*"))
     let before = pieces.map { spot($0) }
     for move in moves { move.stop() }
     moves = []
@@ -129,6 +129,11 @@ private func rearrange(_ music: Bool) {
     if shifts.isEmpty { shifts = pieces.map { _ in Shift() } }
     if calmMotion().matches == true { return }
     for (i, piece) in pieces.enumerated() {
+        if piece.classList.contains("loose") == true {  // Gravity has this one
+            shifts[i] = Shift()
+            settle(piece)
+            continue
+        }
         let old = before[i]
         let next = spot(piece)
         // Halfway through an earlier move, this starts where the piece really is.

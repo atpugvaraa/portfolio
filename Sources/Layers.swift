@@ -1,55 +1,81 @@
 import SwiftUI
 
 struct AppIcon {
-    let id: String
     let name: String
-    let url: String
     let icon: String
-    var isCut = false
+    var isCut = false  // the icon has its own shape, so no rounded corners
+    var url: String? = nil
 }
 
-private let apps = [
-    AppIcon(id: "cisum", name: "cisum", url: "https://cisum.studio", icon: "/icons/cisum.jpg"),
-    AppIcon(id: "bookmarkd", name: "Bookmarkd", url: "https://github.com/atpugvaraa/Bookmarkd", icon: "/icons/bookmarkd.png", isCut: true),
-    AppIcon(id: "ringo", name: "ringo", url: "https://github.com/atpugvaraa/ringo", icon: "/icons/ringo.png"),
-    AppIcon(id: "venn", name: "Venn", url: "https://github.com/atpugvaraa/Venn", icon: "/icons/venn.png", isCut: true),
-    AppIcon(id: "weate", name: "We-Ate", url: "https://github.com/atpugvaraa/We-Ate", icon: "/icons/we-ate.png"),
-    AppIcon(id: "armd", name: "ARMd", url: "https://github.com/atpugvaraa/ARMd", icon: "/icons/armd.png"),
-    AppIcon(id: "desarray", name: "desarray", url: "https://github.com/atpugvaraa/desarray", icon: "/icons/desarray.png"),
+let apps = [
+    AppIcon(name: "cisum", icon: "cisum.jpg", url: "https://cisum.studio"),
+    AppIcon(name: "Bookmarkd", icon: "bookmarkd.png", isCut: true),
+    AppIcon(name: "ringo", icon: "ringo.png"),
+    AppIcon(name: "Venn", icon: "venn.png", isCut: true),
+    AppIcon(name: "We-Ate", icon: "we-ate.png"),
+    AppIcon(name: "ARMd", icon: "armd.png"),
+    AppIcon(name: "desarray", icon: "desarray.png"),
 ]
 
 /// What everyone sees first. The other four layers wait behind it.
 struct Pixels: View {
     var body: some View {
         VStack {
-            Text("Aarav\nGupta").html("h1", ["data-id": "name"])
-            Text("I build for Apple platforms, and learn how they break.").html("p", ["data-id": "line"])
+            Text("Aarav\nGupta")
+                .html("h1", ["data-id": "name"])
+            Text("I build for Apple platforms, and learn how they break.")
+                .html("p", ["data-id": "line"])
+            Links()
+            MadeWith()
             HStack {
-                Link("All my work", destination: URL(string: "/work")!)
-                Link("GitHub", destination: URL(string: "https://github.com/atpugvaraa")!)
-                Link("LinkedIn", destination: URL(string: "https://www.linkedin.com/in/atpugvaraa")!)
-                Link("X", destination: URL(string: "https://x.com/atpugvaraa")!)
-            }
-            .html("nav", class: "links", ["aria-label": "More about me"])
-            VStack {
-                Text("Every page here is SwiftUI, turned into a website by ")
-                Link("swift.js", destination: URL(string: "https://github.com/atpugvaraa/swift.js")!)
-                Text(", which I made")
-            }
-            .html("p", class: "made")
-            HStack {
-                ForEach(apps, id: \.id) { app in
-                    Link(destination: URL(string: app.url)!) {
-                        Image(app.icon).html("img", class: app.isCut ? "cut" : "")
-                        Text(app.name)
-                    }
-                    .html("a", ["data-id": app.id])
+                ForEach(apps, id: \.name) { app in
+                    AppLink(app: app)
                 }
+                Button("Shake them") {}
+                    .html("button", id: "shake")
             }
             .html("nav", class: "apps", ["data-id": "apps", "aria-label": "Apps"])
             Record()
         }
         .html("section", id: "pixels", class: "layer pixels")
+    }
+}
+
+/// The Swift above, exactly as it is written here. The Code layer shows it.
+let pixelsSource = JS.source("apps", "Pixels")
+
+struct Links: View {
+    var body: some View {
+        HStack {
+            Link("All my work", destination: URL(string: "/work")!)
+            Link("GitHub", destination: URL(string: "https://github.com/atpugvaraa")!)
+            Link("LinkedIn", destination: URL(string: "https://www.linkedin.com/in/atpugvaraa")!)
+            Link("X", destination: URL(string: "https://x.com/atpugvaraa")!)
+        }
+        .html("nav", class: "links", ["aria-label": "More about me"])
+    }
+}
+
+struct MadeWith: View {
+    var body: some View {
+        VStack {
+            Text("Every page here is SwiftUI, turned into a website by ")
+            Link("swift.js", destination: URL(string: "https://github.com/atpugvaraa/swift.js")!)
+            Text(", which I made")
+        }
+        .html("p", class: "made")
+    }
+}
+
+struct AppLink: View {
+    let app: AppIcon
+
+    var body: some View {
+        Link(destination: URL(string: app.url ?? "https://github.com/atpugvaraa/\(app.name)")!) {
+            Image("/icons/\(app.icon)").html("img", class: app.isCut ? "cut" : "")
+            Text(app.name).html("span")
+        }
+        .html("a", ["data-id": app.name])
     }
 }
 

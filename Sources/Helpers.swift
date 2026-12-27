@@ -18,3 +18,13 @@ func character(_ code: Int) -> String { String(window.String.fromCharCode(code))
 
 /// People who asked their device for less motion.
 func calmMotion() -> JS { window.matchMedia("(prefers-reduced-motion: reduce)") }
+
+/// Stops the click that a drag ends with, so letting go over a link never opens it.
+func swallowClick() {
+    let swallow = JS({ (click: JS) in
+        click.preventDefault()
+        click.stopPropagation()
+    })
+    window.addEventListener("click", swallow, capture: true, once: true)
+    window.setTimeout({ window.removeEventListener("click", swallow, true) }, 0)
+}

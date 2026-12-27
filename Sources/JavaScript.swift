@@ -14,6 +14,8 @@ struct JS: Sendable, Equatable, ExpressibleByStringLiteral, ExpressibleByStringI
     ExpressibleByNilLiteral, ExpressibleByArrayLiteral, ExpressibleByDictionaryLiteral {
     /// An npm package, or a file such as "@/app/style.css".
     nonisolated static func `import`(_ package: String) -> JS { nil }
+    /// The Swift that declares these names in this file, to show on a page: `JS.source("HomePage")`
+    nonisolated static func source(_ names: String...) -> String { "" }
 
     nonisolated init(_ value: Any?) {}
     nonisolated init(stringLiteral value: String) {}

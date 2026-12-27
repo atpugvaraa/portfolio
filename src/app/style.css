@@ -22,6 +22,16 @@ html,body{height:100%;overflow:hidden;background:var(--pine);color:var(--ink);fo
 .pixels a img{display:block;width:clamp(60px,6.4vw,92px);aspect-ratio:1;margin-bottom:8px;border-radius:24%;pointer-events:none}
 .pixels a img.cut{border-radius:0}
 
+/* Gravity.swift moves the pictures. The link itself stays behind, so its empty spot can't be clicked. */
+.apps a{touch-action:none}
+.apps a span{transition:opacity .2s}
+.apps .loose{pointer-events:none}
+.apps .loose span{opacity:0}
+.pixels .apps .loose img{pointer-events:auto;cursor:grab;will-change:translate,rotate;-webkit-user-drag:none}
+#shake{--lift:18;align-self:flex-start;width:min-content;height:clamp(60px,6.4vw,92px);padding:0 4px;border:0;background:none;color:inherit;font:600 14px/1.45 system-ui;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--apple);transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+#shake:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){#shake{display:none}}
+
 /* While music plays, the page makes room for cisum's record. rearrange() in Record.swift moves the pieces across. */
 .pixels h1{font-size:clamp(64px,min(19vw,21dvh),250px);font-stretch:calc(96% + var(--pull)*18%)}
 .music .pixels h1{font-size:clamp(56px,min(15vw,20dvh),210px);font-stretch:calc(74% + var(--pull)*12%)}
@@ -46,8 +56,11 @@ html,body{height:100%;overflow:hidden;background:var(--pine);color:var(--ink);fo
 .views .box.child span{bottom:auto;top:100%;font-size:11px;padding:1px 5px}
 
 .code{background:var(--deep);color:#bfe3d2;display:flex;align-items:center;padding:clamp(24px,6vw,88px)}
-.code pre{font:500 clamp(10px,min(3vw,2.45dvh),30px)/1.55 ui-monospace,Menlo,monospace;user-select:text;-webkit-user-select:text}
+.code pre{font:500 clamp(9px,min(1.5vw,1.62dvh),20px)/1.5 ui-monospace,Menlo,monospace;user-select:text;-webkit-user-select:text}
 .code .k{color:#ff8d94}.code .t{color:#8fd0ff}.code .s{color:#f4d58a}
+@media (max-width:720px){.code pre{font-size:min(2.65vw,1.36dvh)}}
+@media (max-height:480px){.code pre{columns:2;column-gap:24px;font-size:9px;line-height:1.4}}
+.code .row{display:block;white-space:pre-wrap;padding-left:4ch;text-indent:-4ch}.code .row:empty{height:1.5em}
 .code [data-id]{border-radius:4px}
 
 .hot{outline:3px solid var(--apple)!important;outline-offset:4px}
@@ -142,6 +155,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--apple);outline-offs
   .pixels .made,.music .pixels .made{margin:4px 0 12px;font-size:14px}
   .music .pixels .made{margin-bottom:4px}
   .music .pixels .apps a{font-size:12px}.music .pixels .apps img{width:50px;margin-bottom:4px}
+  #shake{height:64px;font-size:13px}.music #shake{height:50px;font-size:12px}
   #song{--disc:min(88vw,46dvh);--sw-font-size-title-2:16px;--sw-font-size-body:13px;--sw-font-size-footnote:11px;bottom:54px}
   #song a{top:auto;right:auto;margin:0;left:calc(50% - var(--disc)/2);bottom:calc(var(--disc)*-.3)}
 }

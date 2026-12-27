@@ -1,6 +1,10 @@
 import { Crew } from "@/views/Crew";
 
-import { clamp, find, lerp, make } from "@/views/Helpers";
+import { Gravity } from "@/views/Gravity";
+
+import { clamp, find, lerp, make, swallowClick } from "@/views/Helpers";
+
+import { apps, pixelsSource } from "@/views/Layers";
 
 import { Memory } from "@/views/Memory";
 
@@ -59,41 +63,40 @@ export function startStack() {
     stack = new Stack();
   }
 }
-function keyword(text: string): string {
-  return `<span class=\"k\">${text}</span>`;
-}
-function type(text: string): string {
-  return `<span class=\"t\">${text}</span>`;
-}
-function quoted(text: string): string {
-  return `<span class=\"s\">\"${text}\"</span>`;
-}
-function tagged(id: string, text: string): string {
-  return `<span data-id=\"${id}\">${text}</span>`;
-}
-function icon(id: string, name: string): string {
-  return tagged(id, `${type("AppIcon")}(${quoted(name)})`);
-}
 function codeLayer(): string {
-  return `${keyword("struct")} ${type("HomePage")}: ${type("View")} {
-  ${keyword("var")} body: ${keyword("some")} ${type("View")} {
-    ${type("VStack")}(alignment: .leading) {
-      ${tagged("name", `${type("Text")}(${quoted("Aarav\\nGupta")})`)}
-        .font(.largeTitle)
-      ${tagged("line", `${type("Text")}(${quoted("I build for Apple platforms…")})`)}
-      ${type("Spacer")}()
-      ${tagged("apps", `${type("HStack")} {`)}
-        ${icon("cisum", "cisum")}
-        ${icon("bookmarkd", "Bookmarkd")}
-        ${icon("ringo", "ringo")}
-        ${icon("venn", "Venn")}
-        ${icon("weate", "We-Ate")}
-        ${icon("armd", "ARMd")}
-        ${icon("desarray", "desarray")}
-      }
-    }
-  }
-}`;
+  const words: any = new window.RegExp(
+    '("(?:[^"\\\\]|\\\\.)*")|\\b(struct|var|let|some|in|true)\\b|\\b([A-Z]\\w*)\\b',
+    "g",
+  );
+  const lines = Array.from<any>(pixelsSource.split("\n")).map((line: any) => {
+    const text = String(line);
+    const code = String(line.trimStart());
+    const indent = String(line).length - code.length;
+    const coloured = String(
+      line
+        .trimStart()
+        .replace(
+          words,
+          (word: any, quote: any, keyword: any) =>
+            `<span class=\"${quote != null ? "s" : keyword != null ? "k" : "t"}\">${String(word)}</span>`,
+        ),
+    );
+    const app =
+      apps.find(($0) => text.includes(`name: \"${$0.name}\"`)) ?? null;
+    const id =
+      app?.name ??
+      (code.startsWith('Text("Aarav')
+        ? "name"
+        : code.startsWith('Text("I build')
+          ? "line"
+          : code.startsWith("HStack")
+            ? "apps"
+            : "");
+    const piece =
+      id.length === 0 ? coloured : `<span data-id=\"${id}\">${coloured}</span>`;
+    return `<span class=\"row\">${String(" ".repeat(indent))}${piece}</span>`;
+  });
+  return lines.join("");
 }
 export function place(element: any, layer: any): Point {
   let x = 0;
@@ -149,6 +152,7 @@ export class Stack {
   crew = new Crew();
   tape = new Tape();
   memory = new Memory();
+  gravity = new Gravity();
   pull;
   depth;
   yaw;
@@ -264,6 +268,7 @@ export class Stack {
     held.moved = Math.max(held.moved, Math.hypot(dx, dy));
     if (held.moved >= 6) {
       this.stage.classList.add("held");
+      this.gravity.tidy();
       held.speed = (x - held.lastX) / Math.max(1, time - held.lastTime);
       held.lastX = x;
       held.lastTime = time;
@@ -311,15 +316,7 @@ export class Stack {
       }
       return;
     }
-    const swallow: any = (click: any) => {
-      click.preventDefault();
-      click.stopPropagation();
-    };
-    window.addEventListener("click", swallow, { capture: true, once: true });
-    window.setTimeout(
-      () => window.removeEventListener("click", swallow, true),
-      0,
-    );
+    swallowClick();
     if (held.isOpen && held.depth >= 1) {
       const next = Math.round(
         held.depth + clamp((this.depth.target - held.depth) * 1.8, -1, 1),
@@ -373,6 +370,9 @@ export class Stack {
   open(next: boolean) {
     this.isOpen = next;
     const rest = this.restingTurn();
+    if (next) {
+      this.gravity.tidy();
+    }
     this.pull.go(next ? 1 : 0);
     if (!next) {
       this.depth.go(0);
@@ -433,6 +433,9 @@ export class Stack {
     this.toggle.focus({ preventScroll: true });
   }
   measure() {
+    for (const layer of this.layers) {
+      layer.style.display = "";
+    }
     this.width = Number(window.innerWidth);
     this.height = Number(window.innerHeight);
     this.camera.aspect = this.width / this.height;
@@ -446,6 +449,7 @@ export class Stack {
       mask.scale.set(this.width, this.height, 1);
     }
     document.documentElement.style.setProperty("--pull", 0);
+    this.gravity.measure();
     this.views.replaceChildren();
     this.strands = [];
     for (const element of Array.from<any>(

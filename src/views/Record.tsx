@@ -63,7 +63,7 @@ function rearrange(music: boolean) {
   }
   const pieces = Array.from<any>(
     document.querySelectorAll(
-      "#pixels>h1,#pixels>p,#pixels>.links,#pixels>.apps>a",
+      "#pixels>h1,#pixels>p,#pixels>.links,#pixels>.apps>*",
     ),
   );
   const before = pieces.map(($0) => spot($0));
@@ -81,6 +81,11 @@ function rearrange(music: boolean) {
     return;
   }
   for (const [i, piece] of pieces.entries()) {
+    if (piece.classList.contains("loose") === true) {
+      shifts[i] = Shift();
+      settle(piece);
+      continue;
+    }
     const old = { ...before[i] };
     const next = spot(piece);
     const shift = Shift({

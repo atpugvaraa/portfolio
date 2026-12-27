@@ -23,3 +23,14 @@ export function character(code: number): string {
 export function calmMotion(): any {
   return window.matchMedia("(prefers-reduced-motion: reduce)");
 }
+export function swallowClick() {
+  const swallow: any = (click: any) => {
+    click.preventDefault();
+    click.stopPropagation();
+  };
+  window.addEventListener("click", swallow, { capture: true, once: true });
+  window.setTimeout(
+    () => window.removeEventListener("click", swallow, true),
+    0,
+  );
+}
