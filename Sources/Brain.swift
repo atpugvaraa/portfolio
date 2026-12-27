@@ -31,6 +31,20 @@ private func loadThoughts() async throws -> [Thought] {
     }
 }
 
+/// Everything falls back towards the middle, then the front page zooms out of the hole you came in by.
+private func leave(_ e: JS) {
+    if calmMotion().matches == true || e.metaKey == true || e.ctrlKey == true || e.shiftKey == true { return }
+    e.preventDefault()
+    find(".brain").classList.add("leaving")
+    window.setTimeout({ window.location.assign("/") }, 220)
+}
+
+/// The front page asks for this to know where you came from. See Dive.swift and layout.tsx.
+private func rememberBrain() {
+    window.addEventListener("pagehide") { window.sessionStorage.setItem("brain", "1") }
+    window.addEventListener("pageshow") { find(".brain").classList.remove("leaving") }
+}
+
 struct Brain: View {
     @State private var thoughts: [Thought] = []
     @State private var status = "Thinking…"
@@ -59,6 +73,7 @@ struct Brain: View {
             }
             HStack {
                 Link("Back to the page", destination: URL(string: "/")!)
+                    .html("a", ["onClick": { (e: JS) in leave(e) }])
                 if !thoughts.isEmpty {
                     Button(isStill ? "Let them drift" : "Hold still") { isStill.toggle() }
                     Button("Distract me") {
@@ -83,6 +98,7 @@ struct Brain: View {
             ])
         }
         .html("main", class: openID.isEmpty ? "brain" : "brain reading")
+        .onAppear { rememberBrain() }
         .task { await load() }
         .onDisappear { head?.stop() }
         .onChange(of: thoughts, initial: true) {

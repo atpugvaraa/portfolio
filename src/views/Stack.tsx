@@ -1,5 +1,7 @@
 import { Crew } from "@/views/Crew";
 
+import { Dive } from "@/views/Dive";
+
 import { Gravity } from "@/views/Gravity";
 
 import { clamp, find, lerp, make, swallowClick } from "@/views/Helpers";
@@ -59,9 +61,11 @@ export const Hold = (init: {
   lastTime: number;
 }): Hold => ({ moved: 0, speed: 0, ...init });
 export function startStack() {
-  if (stack == null) {
-    stack = new Stack();
+  if (stack != null) {
+    return;
   }
+  stack = new Stack();
+  dive = new Dive();
 }
 function codeLayer(): string {
   const words: any = new window.RegExp(
@@ -623,3 +627,4 @@ const kinds: Record<string, string> = {
   apps: "HStack",
 };
 let stack: Stack | null = null;
+let dive: Dive | null = null;

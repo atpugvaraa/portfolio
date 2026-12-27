@@ -36,9 +36,12 @@ struct Hold {
 
 private let kinds = ["name": "Text", "line": "Text", "apps": "HStack"]
 private var stack: Stack? = nil
+private var dive: Dive? = nil
 
 func startStack() {
-    if stack == nil { stack = Stack() }
+    if stack != nil { return }
+    stack = Stack()
+    dive = Dive()
 }
 
 /// The Code layer: the front page's own Swift, coloured in. Each tagged piece shares its id with the element it makes.

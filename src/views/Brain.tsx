@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { Drift, DriftLink } from "@/views/Drift";
 
-import { find } from "@/views/Helpers";
+import { calmMotion, find } from "@/views/Helpers";
 
 const { window } = globalThis as any;
 
@@ -51,6 +51,27 @@ async function loadThoughts(): Promise<Thought[]> {
     }),
   );
 }
+function leave(e: any) {
+  if (
+    calmMotion().matches === true ||
+    e.metaKey === true ||
+    e.ctrlKey === true ||
+    e.shiftKey === true
+  ) {
+    return;
+  }
+  e.preventDefault();
+  find(".brain").classList.add("leaving");
+  window.setTimeout(() => window.location.assign("/"), 220);
+}
+function rememberBrain() {
+  window.addEventListener("pagehide", () =>
+    window.sessionStorage.setItem("brain", "1"),
+  );
+  window.addEventListener("pageshow", () =>
+    find(".brain").classList.remove("leaving"),
+  );
+}
 function day(date: string): string {
   return String(
     new window.Date(date).toLocaleDateString(window.undefined, {
@@ -87,6 +108,7 @@ export const Brain = () => {
     }
   };
   useEffect(() => {
+    rememberBrain();
     (async () => await load())();
     return () => {
       head?.stop();
@@ -156,7 +178,9 @@ export const Brain = () => {
         ))}
       </ul>
       <footer className={"brain-bar"}>
-        <a href={"/"}>{"Back to the page"}</a>
+        <a href={"/"} onClick={(e: any) => leave(e)}>
+          {"Back to the page"}
+        </a>
         {!(thoughts.length === 0) && (
           <>
             <button onClick={() => setIsStill((isStill) => !isStill)}>
