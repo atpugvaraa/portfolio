@@ -1,0 +1,66 @@
+/* Brain pink, from the same family as the layers on the front page. */
+.brain{--pink:#ffc9cc;--ink:#3b0912;--quiet:#8a3743;--ease:cubic-bezier(.32,.72,0,1);position:fixed;inset:0;overflow:clip;background:var(--pink);color:var(--ink);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.brain.held,.brain.held *{cursor:grabbing!important}
+.brain canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.brain ul{list-style:none;padding:0}
+.brain [data-body]{position:absolute;left:0;top:0;width:max-content;will-change:transform}
+.brain button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+
+.title{text-align:center;pointer-events:none}
+.title h1{font:800 clamp(58px,min(9.6vw,17dvh),150px)/.82 var(--display);font-stretch:112%;letter-spacing:-.045em}
+.title p{margin-top:1.1em;font-size:clamp(15px,1.3vw,18px)}
+.title button{pointer-events:auto}
+.brain .plain{margin-top:8px;padding:12px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+
+/* Three weights of thinking: quick and red, passing, slow and wide. */
+.brain li[data-body] button{padding:10px 12px;border-radius:10px;min-height:44px;cursor:grab;background:var(--pink);transition:background-color .15s,color .15s}
+.brain li span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;overflow-wrap:anywhere;text-wrap:balance}
+[data-kind=idea]{max-width:min(300px,66vw)}
+[data-kind=idea] span{font:800 clamp(23px,2.3vw,33px)/1.02 var(--display);font-stretch:72%;color:#b8121d}
+[data-kind=thought]{max-width:min(290px,70vw)}
+[data-kind=thought] span{font-size:clamp(16px,1.25vw,18px);line-height:1.42;font-weight:500}
+[data-kind=deep]{max-width:min(400px,80vw)}
+[data-kind=deep] span{font:350 clamp(24px,2.5vw,37px)/1.12 var(--display);font-stretch:135%;letter-spacing:-.02em;color:var(--quiet)}
+.brain li.active button{background:var(--ink)}.brain li.active span{color:var(--pink)}
+@media (hover:hover) and (pointer:fine){.brain li[data-body] button:hover{background:#ffb3b8}.brain li.active button:hover{background:var(--ink)}}
+
+.brain-bar{position:absolute;inset:auto 0 0;display:flex;gap:28px;align-items:center;padding:10px clamp(24px,6vw,88px) max(14px,env(safe-area-inset-bottom));background:var(--pink);font:600 15px/1 system-ui;cursor:default}
+.brain-bar a{color:inherit;margin-right:auto;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--apple)}
+.brain-bar :is(a,button){padding:14px 0;white-space:nowrap}
+
+.brain dialog{position:fixed;inset:0 0 0 auto;width:min(480px,46vw);height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden auto;overscroll-behavior:contain;background:var(--ink);color:#ffd9d6;cursor:auto;touch-action:pan-y;user-select:text;-webkit-user-select:text;transform:translateX(100%);transition:transform .32s var(--ease),overlay .32s allow-discrete,display .32s allow-discrete}
+.brain dialog[open]{transform:none;transition-duration:.42s}
+@starting-style{.brain dialog[open]{transform:translateX(100%)}}
+.brain dialog::backdrop{background:none}
+.reading-panel{padding:20px clamp(24px,3vw,44px) 40px}
+.reading-panel .close{display:block;margin:0 0 22px auto;padding:14px 0;font:600 15px/1 system-ui;text-decoration:underline;text-decoration-color:var(--apple);text-decoration-thickness:2px;text-underline-offset:5px}
+.reading-panel h2{font:750 clamp(30px,3.1vw,46px)/1.04 var(--display);font-stretch:92%;letter-spacing:-.02em;white-space:pre-wrap;overflow-wrap:anywhere;outline:0}
+.reading-panel h2[data-long]{font:500 clamp(18px,1.5vw,22px)/1.5 system-ui;letter-spacing:0}
+.reading-panel time{display:block;margin-top:14px;font-size:14px;color:#d98f90}
+.reading-panel nav{margin-top:28px;display:grid;gap:10px;line-height:1.45}
+.reading-panel nav p{color:#e9b3b1}
+.reading-panel nav button{color:#ffd9d6;font-weight:600;padding:5px 0;text-decoration:underline;text-decoration-color:var(--apple);text-decoration-thickness:2px;text-underline-offset:4px;overflow-wrap:anywhere}
+.reading-panel ol{list-style:none;padding:0;margin-top:36px;display:grid;gap:24px;line-height:1.5}
+.reading-panel ol p{white-space:pre-wrap;overflow-wrap:anywhere}
+.reading-panel ol div{margin:12px 0 0 24px;padding:12px 16px;border-radius:4px 14px 14px;background:#ffd9d6;color:var(--ink)}
+.reading-panel form{margin-top:40px;display:grid;gap:16px;justify-items:start}
+.reading-panel label{display:grid;gap:8px;width:100%;font-weight:600;font-size:15px}
+.reading-panel :is(textarea,input){width:100%;font:400 16px/1.45 system-ui;color:#ffd9d6;background:#571620;border:1.5px solid #b06a70;border-radius:8px;padding:12px 14px;resize:vertical}
+.brain .solid{padding:15px 24px;border-radius:8px;background:#ffd9d6;color:var(--ink);font:600 15px/1 system-ui;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.brain .solid:active{transform:scale(.97)}.brain .solid:disabled{opacity:.6}
+.reading-panel .trap{position:absolute;left:-999px;width:1px}
+.reading-panel form p{line-height:1.45}
+.brain :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.brain dialog :focus-visible{outline-color:#ffd9d6}.brain dialog h2:focus-visible{outline:0}
+
+@media (max-width:720px){
+  .brain-bar{gap:16px;font-size:14px}
+  .brain dialog{inset:auto 0 0;width:100%;height:auto;max-height:72dvh;border-radius:18px 18px 0 0;transform:translateY(100%)}
+  @starting-style{.brain dialog[open]{transform:translateY(100%)}}
+  .reading-panel{padding-top:6px}.reading-panel .close{margin-bottom:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  .brain dialog,.brain dialog[open]{transform:none;opacity:0;transition:opacity .2s,overlay .2s allow-discrete,display .2s allow-discrete}
+  .brain dialog[open]{opacity:1}
+  @starting-style{.brain dialog[open]{transform:none;opacity:0}}
+}
