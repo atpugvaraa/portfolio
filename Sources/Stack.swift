@@ -34,7 +34,7 @@ struct Hold {
     var lastTime: Double
 }
 
-private let kinds = ["name": "Text", "line": "Text", "apps": "HStack"]
+private let kinds = ["name": "Text", "line": "Text", "apps": "HStack", "record": "Vinyl"]
 private var stack: Stack? = nil
 private var dive: Dive? = nil
 
@@ -44,19 +44,19 @@ func startStack() {
     dive = Dive()
 }
 
-/// The Code layer: the front page's own Swift, coloured in. Each tagged piece shares its id with the element it makes.
-private func codeLayer() -> String {
-    let words = window.RegExp("(\"(?:[^\"\\\\]|\\\\.)*\")|\\b(struct|var|let|some|in|true)\\b|\\b([A-Z]\\w*)\\b", "g")
-    let lines = Array(JS(pixelsSource).split("\n")).map { (line: JS) in
+/// The Code layer: this page's own Swift, coloured in. Each tagged piece shares its id with the element it makes.
+private func coloured(_ source: String) -> String {
+    let parts = window.RegExp("(\"(?:[^\"\\\\]|\\\\.)*\")|\\b(struct|var|let|some|in|true)\\b|\\b([A-Z]\\w*)\\b", "g")
+    let lines = Array(JS(source).split("\n")).map { (line: JS) in
         let text = String(line)
         let code = String(line.trimStart())
         let indent = String(line).count - code.count
-        let coloured = String(line.trimStart().replace(words, { (word: JS, quote: JS, keyword: JS) in
+        let words = String(line.trimStart().replace(parts, { (word: JS, quote: JS, keyword: JS) in
             "<span class=\"\(quote != nil ? "s" : keyword != nil ? "k" : "t")\">\(String(word))</span>"
         }))
         let app = apps.first { text.contains("name: \"\($0.name)\"") }
-        let id = app?.name ?? (code.hasPrefix("Text(\"Aarav") ? "name" : code.hasPrefix("Text(\"I build") ? "line" : code.hasPrefix("HStack") ? "apps" : "")
-        let piece = id.isEmpty ? coloured : "<span data-id=\"\(id)\">\(coloured)</span>"
+        let id = app?.name ?? (code.hasPrefix("Text(\"Aarav") ? "name" : code.hasPrefix("Text(\"I build") ? "line" : code.hasPrefix("HStack") ? "apps" : code.hasPrefix("Record()") || code.hasPrefix("Link(") ? "record" : "")
+        let piece = id.isEmpty ? words : "<span data-id=\"\(id)\">\(words)</span>"
         return "<span class=\"row\">\(String(JS(" ").repeat(indent)))\(piece)</span>"
     }
     return lines.joined(separator: "")
@@ -130,9 +130,12 @@ final class Stack {
     private var hold: Hold? = nil
     private var isDrawing = false
     private var settle: JS = nil
+    private var lastScroll = 0.0
+    private var isAtTop = false  // where this scroll began
 
     init() {
-        code.firstElementChild.innerHTML = JS(codeLayer())
+        code.firstElementChild.innerHTML = JS(coloured(pixelsSource))
+        code.lastElementChild.innerHTML = JS(coloured(recordSource))
         threads = THREE.LineSegments(THREE.BufferGeometry(), threadMaterial)
         threads.frustumCulled = false
         glStack.add(threads)
@@ -240,8 +243,14 @@ final class Stack {
         stage.classList.remove("held")
         if held.moved < 6 {  // a tap on a sheet in the stack goes to it
             let layer = e.target.closest(".layer")
-            for (i, one) in layers.enumerated() where i > 0 && one == layer {
-                if held.isOpen && held.depth == 0 && !isCancelled { travel(to: Double(i)) }
+            for (i, one) in layers.enumerated() where one == layer {
+                if !held.isOpen || held.depth != 0 || isCancelled { continue }
+                if i > 0 {
+                    travel(to: Double(i))
+                } else {  // the front one puts the page back together, even on a link
+                    swallowClick()
+                    open(false)
+                }
             }
             return
         }
@@ -263,6 +272,14 @@ final class Stack {
         let amount = Double(e.deltaY)
         if !isOpen {
             if amount > 4 { open(true) }
+            return
+        }
+        // Scrolling up from the stack closes it. The end of a longer scroll up from below only gets you to the stack.
+        let time = Double(e.timeStamp)
+        if time - lastScroll > 180 { isAtTop = depth.target == 0 }
+        lastScroll = time
+        if isAtTop && amount < -4 {
+            open(false)
             return
         }
         depth.go(to: clamp(depth.target + amount * 0.0022, 0, deepest))
@@ -366,13 +383,15 @@ final class Stack {
         strands = []
         for element in Array(pixels.querySelectorAll("[data-id]")) {
             let id = String(element.dataset.id)
+            let isRecord = id == "record"
+            if isRecord && document.body.classList.contains("music") != true { continue }
             let corner = place(element, in: pixels)
             let w = Double(element.offsetWidth)
             let h = Double(element.offsetHeight)
-            let isChild = element.tagName == "A"
+            let isChild = element.tagName == "A" && !isRecord
             let size = "\(Int(w)) × \(Int(h))"
             let box = make("div")
-            box.className = JS(isChild ? "box child" : "box")
+            box.className = JS(isChild ? "box child" : isRecord ? "box round" : "box")
             box.dataset.id = JS(id)
             box.style.cssText = JS("left:\(corner.x)px;top:\(corner.y)px;width:\(w)px;height:\(h)px")
             box.append(make("span", isChild ? size : "\(kinds[id] ?? "") \(size)"))
@@ -384,7 +403,11 @@ final class Stack {
                 down.append(middle(id, in: layers[3]))
                 down.append(middle(id, in: layers[4]))
             }
-            strands.append(Strand(id: id, corners: [centred(corner.x, corner.y), centred(corner.x + w, corner.y + h)], down: down))
+            // A record has no corners, so its threads leave from its left and its top.
+            let corners = isRecord
+                ? [centred(corner.x, corner.y + h / 2), centred(corner.x + w / 2, corner.y)]
+                : [centred(corner.x, corner.y), centred(corner.x + w, corner.y + h)]
+            strands.append(Strand(id: id, corners: corners, down: down))
         }
         threads.geometry.dispose()
         threads.geometry = THREE.BufferGeometry()

@@ -25,11 +25,10 @@ struct WorkPage: View {
             ForEach(projectGroups, id: \.title) { group in
                 VStack {
                     Text(group.title).html("h2")
-                    ProjectList(projects: group.projects, style: "")
+                    ProjectList(projects: group.projects, style: group.isSmall ? "rest" : "")
                 }
                 .html("section")
             }
-            Rest()
         }
         .html("main", class: "work")
     }

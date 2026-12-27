@@ -35,29 +35,10 @@ private var onLook: JS = nil
 struct Record: View {
     @State private var song: Song? = nil  // the last one, kept so it can roll away
     @State private var isPlaying = false
-    @State private var broken = ""  // a cover that would not load
 
     var body: some View {
         VStack {
-            Link(destination: URL(string: "https://cisum.studio")!) {
-                VStack {
-                    if let cover = song?.cover, cover != broken {
-                        Image(cover)
-                            .html("img", class: "cover", ["referrerPolicy": "no-referrer", "onError": { broken = cover }])
-                            .id(cover)
-                    }
-                    Image("/vinyl/grooves.avif").html("img", class: "grooves")
-                    Image("/vinyl/overlay.webp")
-                }
-                .html("div", class: "disc", ["aria-hidden": true])
-                Image("/vinyl/center.webp").html("img", class: "center")
-                VStack {
-                    if let song {
-                        NowPlaying(title: song.title, artist: song.artist, status: "Playing in cisum")
-                    }
-                }
-                .html("div", class: "words")
-            }
+            Vinyl(song: song)
         }
         .html("div", id: "song", ["inert": !isPlaying])
         .onAppear {
@@ -93,6 +74,37 @@ struct Record: View {
         }
     }
 }
+
+struct Vinyl: View {
+    let song: Song?
+    @State private var broken = ""  // a cover that would not load
+
+    var body: some View {
+        Link(destination: URL(string: "https://cisum.studio")!) {
+            VStack {
+                if let cover = song?.cover, cover != broken {
+                    Image(cover)
+                        .html("img", class: "cover", ["referrerPolicy": "no-referrer", "onError": { broken = cover }])
+                        .id(cover)
+                }
+                Image("/vinyl/grooves.avif").html("img", class: "grooves")
+                Image("/vinyl/overlay.webp")
+            }
+            .html("div", class: "disc", ["aria-hidden": true])
+            Image("/vinyl/center.webp").html("img", class: "center")
+            VStack {
+                if let song {
+                    NowPlaying(title: song.title, artist: song.artist, status: "Playing in cisum")
+                }
+            }
+            .html("div", class: "words")
+        }
+        .html("a", ["data-id": "record"])
+    }
+}
+
+/// Shown in the Code layer while a song plays.
+let recordSource = JS.source("Vinyl")
 
 /// Has the cover ready first, so the record never arrives blank.
 private func ready(_ cover: String) async {

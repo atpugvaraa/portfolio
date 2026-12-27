@@ -57,6 +57,8 @@ html,body{height:100%;overflow:hidden;background:var(--pine);color:var(--ink);fo
 .views{background:rgba(24,92,150,.34);outline:2px solid var(--blue);color:#d8eeff}
 .views .box{position:absolute;border:1.5px solid var(--blue);background:rgba(124,196,255,.07)}
 .views .box span{position:absolute;left:-1.5px;bottom:100%;padding:2px 7px;background:#1b6fb0;color:#fff;font:600 13px/1.35 system-ui;white-space:nowrap}
+.views{overflow:hidden}
+.views .round{border-radius:50%}.views .round span{left:9%;bottom:auto;top:50%}
 .views .box.child span{bottom:auto;top:100%;font-size:11px;padding:1px 5px}
 
 .code{background:var(--deep);color:#bfe3d2;display:flex;align-items:center;padding:clamp(24px,6vw,88px)}
@@ -66,6 +68,10 @@ html,body{height:100%;overflow:hidden;background:var(--pine);color:var(--ink);fo
 @media (max-height:480px){.code pre{columns:2;column-gap:24px;font-size:9px;line-height:1.4}}
 .code .row{display:block;white-space:pre-wrap;padding-left:4ch;text-indent:-4ch}.code .row:empty{height:1.5em}
 .code [data-id]{border-radius:4px}
+.code .playing{display:none}
+.music .code{gap:clamp(20px,3vw,56px)}
+.music .code pre{flex:1;min-width:0;font-size:clamp(7px,min(1.06vw,1.55dvh),18px)}
+.music .code .playing{display:block}
 
 .hot{outline:3px solid var(--apple)!important;outline-offset:4px}
 .code .hot{background:rgba(216,31,42,.38);outline:0!important}
@@ -110,9 +116,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--apple);outline-offs
 .torn::before,.torn span{position:absolute;inset:0;color:var(--blush)}
 .torn::before{content:"Then I learn\A how it breaks";white-space:pre;clip-path:polygon(-5% -10%,110% -10%,110% 66%,-5% 78%)}
 .torn span{clip-path:polygon(-5% 78%,110% 66%,110% 120%,-5% 120%);transform:translate(.13em,.05em)}
-.below ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,3vw,48px);width:100%}
-.below li a{font-size:clamp(17px,1.7vw,24px)}
-.below li p{margin-top:.4em;font-size:clamp(13px,1.2vw,17px);line-height:1.45;color:#e9b3b1;max-width:38ch;text-wrap:pretty}
+.below ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,2.6dvh,30px) clamp(14px,2.6vw,44px);width:100%}
+.below li a{font-size:clamp(16px,1.5vw,22px)}
+.below li p{margin-top:.3em;font-size:clamp(12px,min(1.1vw,1.9dvh),16px);line-height:1.4;color:#e9b3b1;max-width:38ch;text-wrap:pretty}
 .hunt{margin-top:auto;width:100%}
 #hint{font-size:clamp(15px,1.4vw,19px);font-weight:600;margin-bottom:.7em}
 #dump{display:grid;grid-template-columns:repeat(20,1fr);font:600 clamp(13px,min(1.6vw,2.5dvh),23px)/1 var(--mono)}
@@ -137,7 +143,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--apple);outline-offs
   .inner{padding-bottom:112px}
   .listing{grid-template-columns:1fr}.listing pre{min-height:0}#arm64{height:13.5em;overflow:hidden}
   .foot{flex-direction:column;align-items:flex-start}
-  .below ul{grid-template-columns:1fr}.below li p{max-width:none}
+  .below ul{display:flex;flex-wrap:wrap;gap:10px 14px}.below li p{max-width:none}
+  .below li{flex:0 0 100%}.below .mine{flex:none}.below .mine p{display:none}
+  /* No room for all of it: the page's own lines shrink to the ones on screen, and the record's code gets the rest. */
+  .music .code{flex-direction:column;align-items:stretch;justify-content:center;gap:14px}
+  .music .code pre{flex:none;font-size:min(2.1vw,1.1dvh)}
+  .music .code pre:first-child .row:not(:has([data-id])){display:none}
   #dump{grid-template-columns:repeat(8,1fr)}#dump button{padding:.75em 0}
   #arm7 span:is(:nth-child(-n+2),:last-child){display:none}
   .listing{gap:12px}#arm64{height:12em}.foot{gap:12px}.foot p{font-size:13px}
@@ -191,6 +202,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--apple);outline-offs
 }
 @media (min-width:721px) and (max-aspect-ratio:1){.music .pixels .made{max-width:36ch}}
 @media (min-width:721px) and (max-height:480px){.pixels .made{margin:0 0 8px;font-size:13px}.pixels{padding-top:14px}.pixels h1,.music .pixels h1{font-size:50px}.pixels p{margin-top:8px;font-size:16px}.links{margin-top:0}.roles{position:absolute;top:22px;right:6vw;grid-template-columns:auto;gap:4px;font-size:13px}.roles b{display:inline;margin-right:7px}.roles small,.roles span::after,.music .roles{display:none}.apps{margin-bottom:48px}.pixels .apps img{width:52px;margin-bottom:4px}}
+
+@media (min-width:721px) and (max-height:480px){
+  .below ul{grid-template-columns:repeat(15,1fr);gap:8px 14px}.below li{grid-column:span 5}.below .mine{grid-column:span 3}.below .mine p{display:none}
+  .music .code pre{columns:1;font-size:min(.98vw,1.75dvh);line-height:1.3}
+}
 
 /* The hole in the "p", see Dive.swift */
 #portal{position:fixed;inset:0;z-index:9;background:#ffc9cc;pointer-events:none;visibility:hidden}

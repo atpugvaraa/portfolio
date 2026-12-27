@@ -1,6 +1,6 @@
 import "@/app/work/work.css";
 
-import { ProjectList, Rest } from "@/views/ProjectList";
+import { ProjectList } from "@/views/ProjectList";
 
 import { projectGroups } from "@/views/Projects";
 
@@ -29,10 +29,12 @@ export default function WorkPage() {
       {projectGroups.map((group) => (
         <section key={group.title}>
           <h2>{group.title}</h2>
-          <ProjectList projects={group.projects} style={""} />
+          <ProjectList
+            projects={group.projects}
+            style={group.isSmall ? "rest" : ""}
+          />
         </section>
       ))}
-      <Rest />
     </main>
   );
 }

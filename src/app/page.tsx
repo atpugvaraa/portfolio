@@ -20,6 +20,7 @@ export default function Page() {
         <section id={"views"} className={"layer views"} aria-hidden={true} />
         <section id={"code"} className={"layer code"} aria-hidden={true}>
           <pre>{""}</pre>
+          <pre className={"playing"}>{""}</pre>
         </section>
         <MachineLayer />
         <BelowLayer />

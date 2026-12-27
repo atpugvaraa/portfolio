@@ -127,6 +127,7 @@ struct Research {
     let name: String
     let url: String
     let text: String
+    var isMine = false  // phones only have room for the names of these
 }
 
 private let research = [
@@ -136,6 +137,16 @@ private let research = [
              text: "Running that proof of concept, by @GenericCoding and @zeroxjf, on my own iPhone 14."),
     Research(name: "heavykatana", url: "https://github.com/atpugvaraa/heavykatana",
              text: "Notes on the DarkSword WebKit chain, from @zeroxjf’s work."),
+    Research(name: "oxytocin", url: "https://github.com/atpugvaraa/oxytocin",
+             text: "Slips a tweak into an iPhone app’s binary, signs it and opens it on the phone.", isMine: true),
+    Research(name: "maccelerometer", url: "https://github.com/atpugvaraa/maccelerometer",
+             text: "Reads the motion sensor inside a MacBook. In launchtap, four taps on the laptop run a command.", isMine: true),
+    Research(name: "We-Ate", url: "https://github.com/atpugvaraa/We-Ate",
+             text: "Takes over my MacBook’s real fan and revs it like a V8.", isMine: true),
+    Research(name: "portless", url: "https://github.com/atpugvaraa/portless",
+             text: "Asks the macOS kernel who is listening, and gives each dev server a name.", isMine: true),
+    Research(name: "swan", url: "https://github.com/atpugvaraa/swan",
+             text: "Java can’t run a Swift class, so this writes the Java one that can.", isMine: true),
 ]
 
 /// The page's own memory, with one bug in it.
@@ -154,7 +165,7 @@ struct BelowLayer: View {
                             Link(item.name, destination: URL(string: item.url)!)
                             Text(item.text).html("p")
                         }
-                        .html("li")
+                        .html("li", class: item.isMine ? "mine" : "")
                     }
                 }
                 VStack {

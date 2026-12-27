@@ -4,11 +4,16 @@ export const Project = (init: {
   url: string;
   text: string;
 }): Project => ({ ...init });
-export type ProjectGroup = { title: string; projects: Project[] };
+export type ProjectGroup = {
+  title: string;
+  isSmall: boolean;
+  projects: Project[];
+};
 export const ProjectGroup = (init: {
   title: string;
+  isSmall?: boolean;
   projects: Project[];
-}): ProjectGroup => ({ ...init });
+}): ProjectGroup => ({ isSmall: false, ...init });
 function mine(repo: string): string {
   return `https://github.com/atpugvaraa/${repo}`;
 }
@@ -109,7 +114,7 @@ export const projectGroups: ProjectGroup[] = [
     ],
   }),
   ProjectGroup({
-    title: "Taking iOS apart",
+    title: "Taking things apart",
     projects: [
       Project({
         name: "pois0nSword",
@@ -127,6 +132,16 @@ export const projectGroups: ProjectGroup[] = [
         text: "Notes on the DarkSword WebKit chain, from @zeroxjf’s work.",
       }),
       Project({
+        name: "oxytocin",
+        url: mine("oxytocin"),
+        text: "One command that adds a tweak to an iPhone app, signs it and opens it on the phone.",
+      }),
+      Project({
+        name: "maccelerometer",
+        url: mine("maccelerometer"),
+        text: "Reads the motion sensor inside a MacBook, in plain C. My launchtap uses it to run a command when I tap the laptop four times.",
+      }),
+      Project({
         name: "YouTubeSDK",
         url: mine("YouTubeSDK"),
         text: "Swift SDK for YouTube’s InnerTube API, as interoperability research.",
@@ -140,6 +155,52 @@ export const projectGroups: ProjectGroup[] = [
         name: "Ora Browser",
         url: "https://github.com/the-ora/browser/pulls?q=is%3Apr+author%3Aatpugvaraa+is%3Amerged",
         text: "7 merged pull requests to a macOS browser, including a macOS 14 window-dragging backport and a favicon crash fix.",
+      }),
+    ],
+  }),
+  ProjectGroup({
+    title: "Smaller things",
+    isSmall: true,
+    projects: [
+      Project({
+        name: "Smriti",
+        url: mine("Smriti"),
+        text: "A GitHub client that can also take notes.",
+      }),
+      Project({
+        name: "DheetCode",
+        url: mine("DheetCode"),
+        text: "Locks the screen until you solve a LeetCode problem.",
+      }),
+      Project({
+        name: "forbidden-pasta",
+        url: mine("forbidden-pasta"),
+        text: "Blocks pasting into AI chats, so I write the code myself.",
+      }),
+      Project({
+        name: "quickly",
+        url: mine("quickly"),
+        text: "A package manager for Swift, written in Swift. Being rebuilt.",
+      }),
+      Project({
+        name: "QuickUI",
+        url: mine("QuickUI"),
+        text: "A SwiftUI-style API on top of Raylib.",
+      }),
+      Project({
+        name: "NodeJS.swift",
+        url: mine("NodeJS.swift"),
+        text: "Runs a Node server inside an iOS app.",
+      }),
+      Project({
+        name: "Aesthetics",
+        url: mine("Aesthetics"),
+        text: "My SwiftUI component kit.",
+      }),
+      Project({
+        name: "Project: Arise",
+        url: mine("Project-Arise"),
+        text: "A game in Go and Raylib, written by hand with no AI.",
       }),
     ],
   }),

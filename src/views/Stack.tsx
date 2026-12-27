@@ -10,6 +10,8 @@ import { apps, pixelsSource } from "@/views/Layers";
 
 import { Memory } from "@/views/Memory";
 
+import { recordSource } from "@/views/Record";
+
 import { Spring } from "@/views/Spring";
 
 import { Tape } from "@/views/Tape";
@@ -67,20 +69,20 @@ export function startStack() {
   stack = new Stack();
   dive = new Dive();
 }
-function codeLayer(): string {
-  const words: any = new window.RegExp(
+function coloured(source: string): string {
+  const parts: any = new window.RegExp(
     '("(?:[^"\\\\]|\\\\.)*")|\\b(struct|var|let|some|in|true)\\b|\\b([A-Z]\\w*)\\b',
     "g",
   );
-  const lines = Array.from<any>(pixelsSource.split("\n")).map((line: any) => {
+  const lines = Array.from<any>(source.split("\n")).map((line: any) => {
     const text = String(line);
     const code = String(line.trimStart());
     const indent = String(line).length - code.length;
-    const coloured = String(
+    const words = String(
       line
         .trimStart()
         .replace(
-          words,
+          parts,
           (word: any, quote: any, keyword: any) =>
             `<span class=\"${quote != null ? "s" : keyword != null ? "k" : "t"}\">${String(word)}</span>`,
         ),
@@ -95,9 +97,11 @@ function codeLayer(): string {
           ? "line"
           : code.startsWith("HStack")
             ? "apps"
-            : "");
+            : code.startsWith("Record()") || code.startsWith("Link(")
+              ? "record"
+              : "");
     const piece =
-      id.length === 0 ? coloured : `<span data-id=\"${id}\">${coloured}</span>`;
+      id.length === 0 ? words : `<span data-id=\"${id}\">${words}</span>`;
     return `<span class=\"row\">${String(" ".repeat(indent))}${piece}</span>`;
   });
   return lines.join("");
@@ -173,8 +177,11 @@ export class Stack {
   hold: Hold | null = null;
   isDrawing = false;
   settle: any = null;
+  lastScroll = 0;
+  isAtTop = false;
   constructor() {
-    this.code.firstElementChild.innerHTML = codeLayer();
+    this.code.firstElementChild.innerHTML = coloured(pixelsSource);
+    this.code.lastElementChild.innerHTML = coloured(recordSource);
     this.threads = new THREE.LineSegments(
       new THREE.BufferGeometry(),
       this.threadMaterial,
@@ -311,11 +318,17 @@ export class Stack {
     if (held.moved < 6) {
       const layer: any = e.target.closest(".layer");
       for (const [i, one] of this.layers.entries()) {
-        if (!(i > 0 && one === layer)) {
+        if (!(one === layer)) {
           continue;
         }
-        if (held.isOpen && held.depth === 0 && !isCancelled) {
+        if (!held.isOpen || held.depth !== 0 || isCancelled) {
+          continue;
+        }
+        if (i > 0) {
           this.travel(i);
+        } else {
+          swallowClick();
+          this.open(false);
         }
       }
       return;
@@ -342,6 +355,15 @@ export class Stack {
       if (amount > 4) {
         this.open(true);
       }
+      return;
+    }
+    const time = Number(e.timeStamp);
+    if (time - this.lastScroll > 180) {
+      this.isAtTop = this.depth.target === 0;
+    }
+    this.lastScroll = time;
+    if (this.isAtTop && amount < -4) {
+      this.open(false);
       return;
     }
     this.depth.go(clamp(this.depth.target + amount * 0.0022, 0, this.deepest));
@@ -460,13 +482,17 @@ export class Stack {
       this.pixels.querySelectorAll("[data-id]"),
     )) {
       const id = String(element.dataset.id);
+      const isRecord = id === "record";
+      if (isRecord && document.body.classList.contains("music") !== true) {
+        continue;
+      }
       const corner = place(element, this.pixels);
       const w = Number(element.offsetWidth);
       const h = Number(element.offsetHeight);
-      const isChild = element.tagName === "A";
+      const isChild = element.tagName === "A" && !isRecord;
       const size = `${Math.trunc(w)} × ${Math.trunc(h)}`;
       const box: any = make("div");
-      box.className = isChild ? "box child" : "box";
+      box.className = isChild ? "box child" : isRecord ? "box round" : "box";
       box.dataset.id = id;
       box.style.cssText = `left:${corner.x}px;top:${corner.y}px;width:${w}px;height:${h}px`;
       box.append(make("span", isChild ? size : `${kinds[id] ?? ""} ${size}`));
@@ -476,15 +502,17 @@ export class Stack {
         down = down.concat([this.middle(id, this.layers[3])]);
         down = down.concat([this.middle(id, this.layers[4])]);
       }
-      this.strands = this.strands.concat([
-        Strand({
-          id: id,
-          corners: [
+      const corners = isRecord
+        ? [
+            this.centred(corner.x, corner.y + h / 2),
+            this.centred(corner.x + w / 2, corner.y),
+          ]
+        : [
             this.centred(corner.x, corner.y),
             this.centred(corner.x + w, corner.y + h),
-          ],
-          down: down,
-        }),
+          ];
+      this.strands = this.strands.concat([
+        Strand({ id: id, corners: corners, down: down }),
       ]);
     }
     this.threads.geometry.dispose();
@@ -625,6 +653,7 @@ const kinds: Record<string, string> = {
   name: "Text",
   line: "Text",
   apps: "HStack",
+  record: "Vinyl",
 };
 let stack: Stack | null = null;
 let dive: Dive | null = null;

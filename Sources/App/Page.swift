@@ -10,7 +10,11 @@ struct Page: View {
             VStack {
                 Pixels()
                 VStack {}.html("section", id: "views", class: "layer views", ["aria-hidden": true])
-                VStack { Text("").html("pre") }.html("section", id: "code", class: "layer code", ["aria-hidden": true])
+                VStack {
+                    Text("").html("pre")
+                    Text("").html("pre", class: "playing")
+                }
+                .html("section", id: "code", class: "layer code", ["aria-hidden": true])
                 MachineLayer()
                 BelowLayer()
             }

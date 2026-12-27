@@ -181,11 +181,12 @@ let shifts: Shift[] = [];
 let moves: any[] = [];
 let timer: any = null;
 let onLook: any = null;
+export const recordSource =
+  'struct Vinyl: View {\n    let song: Song?\n    @State private var broken = ""  \/\/ a cover that would not load\n\n    var body: some View {\n        Link(destination: URL(string: "https:\/\/cisum.studio")!) {\n            VStack {\n                if let cover = song?.cover, cover != broken {\n                    Image(cover)\n                        .html("img", class: "cover", ["referrerPolicy": "no-referrer", "onError": { broken = cover }])\n                        .id(cover)\n                }\n                Image("\/vinyl\/grooves.avif").html("img", class: "grooves")\n                Image("\/vinyl\/overlay.webp")\n            }\n            .html("div", class: "disc", ["aria-hidden": true])\n            Image("\/vinyl\/center.webp").html("img", class: "center")\n            VStack {\n                if let song {\n                    NowPlaying(title: song.title, artist: song.artist, status: "Playing in cisum")\n                }\n            }\n            .html("div", class: "words")\n        }\n        .html("a", ["data-id": "record"])\n    }\n}';
 
 export const Record = () => {
   const [song, setSong] = useState<Song | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [broken, setBroken] = useState("");
   const check = async () => {
     if (document.hidden === true) {
       return;
@@ -228,32 +229,40 @@ export const Record = () => {
 
   return (
     <div id={"song"} inert={!isPlaying}>
-      <a href={"https://cisum.studio"}>
-        <div className={"disc"} aria-hidden={true}>
-          {song?.cover != null && song?.cover! !== broken && (
-            <img
-              src={song?.cover!}
-              className={"cover"}
-              referrerPolicy={"no-referrer"}
-              onError={() => setBroken(song?.cover!)}
-              alt={""}
-              key={song?.cover!}
-            />
-          )}
-          <img src={"/vinyl/grooves.avif"} className={"grooves"} alt={""} />
-          <img src={"/vinyl/overlay.webp"} alt={""} />
-        </div>
-        <img src={"/vinyl/center.webp"} className={"center"} alt={""} />
-        <div className={"words"}>
-          {song != null && (
-            <NowPlaying
-              title={song!.title}
-              artist={song!.artist}
-              status={"Playing in cisum"}
-            />
-          )}
-        </div>
-      </a>
+      <Vinyl song={song} />
     </div>
+  );
+};
+
+export const Vinyl = ({ song }: { song: Song | null }) => {
+  const [broken, setBroken] = useState("");
+
+  return (
+    <a href={"https://cisum.studio"} data-id={"record"}>
+      <div className={"disc"} aria-hidden={true}>
+        {song?.cover != null && song?.cover! !== broken && (
+          <img
+            src={song?.cover!}
+            className={"cover"}
+            referrerPolicy={"no-referrer"}
+            onError={() => setBroken(song?.cover!)}
+            alt={""}
+            key={song?.cover!}
+          />
+        )}
+        <img src={"/vinyl/grooves.avif"} className={"grooves"} alt={""} />
+        <img src={"/vinyl/overlay.webp"} alt={""} />
+      </div>
+      <img src={"/vinyl/center.webp"} className={"center"} alt={""} />
+      <div className={"words"}>
+        {song != null && (
+          <NowPlaying
+            title={song!.title}
+            artist={song!.artist}
+            status={"Playing in cisum"}
+          />
+        )}
+      </div>
+    </a>
   );
 };

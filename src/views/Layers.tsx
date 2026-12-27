@@ -16,12 +16,18 @@ export const AppIcon = (init: {
   isCut?: boolean;
   url?: string | null;
 }): AppIcon => ({ isCut: false, url: null, ...init });
-export type Research = { name: string; url: string; text: string };
+export type Research = {
+  name: string;
+  url: string;
+  text: string;
+  isMine: boolean;
+};
 export const Research = (init: {
   name: string;
   url: string;
   text: string;
-}): Research => ({ ...init });
+  isMine?: boolean;
+}): Research => ({ isMine: false, ...init });
 export const apps = [
   AppIcon({ name: "cisum", icon: "cisum.jpg", url: "https://cisum.studio" }),
   AppIcon({ name: "Bookmarkd", icon: "bookmarkd.png", isCut: true }),
@@ -48,6 +54,36 @@ const research = [
     name: "heavykatana",
     url: "https://github.com/atpugvaraa/heavykatana",
     text: "Notes on the DarkSword WebKit chain, from @zeroxjf’s work.",
+  }),
+  Research({
+    name: "oxytocin",
+    url: "https://github.com/atpugvaraa/oxytocin",
+    text: "Slips a tweak into an iPhone app’s binary, signs it and opens it on the phone.",
+    isMine: true,
+  }),
+  Research({
+    name: "maccelerometer",
+    url: "https://github.com/atpugvaraa/maccelerometer",
+    text: "Reads the motion sensor inside a MacBook. In launchtap, four taps on the laptop run a command.",
+    isMine: true,
+  }),
+  Research({
+    name: "We-Ate",
+    url: "https://github.com/atpugvaraa/We-Ate",
+    text: "Takes over my MacBook’s real fan and revs it like a V8.",
+    isMine: true,
+  }),
+  Research({
+    name: "portless",
+    url: "https://github.com/atpugvaraa/portless",
+    text: "Asks the macOS kernel who is listening, and gives each dev server a name.",
+    isMine: true,
+  }),
+  Research({
+    name: "swan",
+    url: "https://github.com/atpugvaraa/swan",
+    text: "Java can’t run a Swift class, so this writes the Java one that can.",
+    isMine: true,
   }),
 ];
 
@@ -173,7 +209,7 @@ export const BelowLayer = () => {
         </h2>
         <ul>
           {research.map((item) => (
-            <li key={item.name}>
+            <li key={item.name} className={item.isMine ? "mine" : ""}>
               <a href={item.url}>{item.name}</a>
               <p>{item.text}</p>
             </li>
