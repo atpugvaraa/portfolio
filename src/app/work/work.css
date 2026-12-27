@@ -15,5 +15,7 @@
 .work .rest a{padding:10px 0}
 .work .rest b{font:600 17px/1.3 system-ui,sans-serif;letter-spacing:0}
 .work .rest span{margin-top:2px;font-size:15px}
+.work .jobs li{padding:14px 0}
+.work .jobs .when{color:var(--ink);font-weight:600}
 @media (hover:hover){.work ul a:hover b{color:#b01520}}
 @media (max-width:720px){.work section{grid-template-columns:1fr;gap:8px}.work h2{position:static}.rest{columns:1}}

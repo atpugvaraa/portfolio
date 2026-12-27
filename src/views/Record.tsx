@@ -63,7 +63,7 @@ function rearrange(music: boolean) {
   }
   const pieces = Array.from<any>(
     document.querySelectorAll(
-      "#pixels>h1,#pixels>p,#pixels>.links,#pixels>.apps>*",
+      "#pixels>h1,#pixels>p,#pixels>.links,#pixels>.roles>li,#pixels>.apps>*",
     ),
   );
   const before = pieces.map(($0) => spot($0));
@@ -112,7 +112,7 @@ function rearrange(music: boolean) {
         type: "spring",
         bounce: 0,
         duration: 0.9,
-        delay: i > 3 ? (i - 3) * 0.025 : 0,
+        delay: i > 7 ? (i - 7) * 0.025 : 0,
         onUpdate: (t: any) => show(Number(t)),
         onComplete: () => settle(piece),
       }),

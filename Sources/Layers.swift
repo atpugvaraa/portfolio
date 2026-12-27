@@ -26,6 +26,7 @@ struct Pixels: View {
             Text("I build for Apple platforms, and learn how they break.")
                 .html("p", ["data-id": "line"])
             Links()
+            Roles()
             MadeWith()
             HStack {
                 ForEach(apps, id: \.name) { app in
@@ -48,6 +49,7 @@ struct Links: View {
     var body: some View {
         HStack {
             Link("All my work", destination: URL(string: "/work")!)
+            Link("Resume", destination: URL(string: "/resume")!)
             Link("GitHub", destination: URL(string: "https://github.com/atpugvaraa")!)
             Link("LinkedIn", destination: URL(string: "https://www.linkedin.com/in/atpugvaraa")!)
             Link("X", destination: URL(string: "https://x.com/atpugvaraa")!)

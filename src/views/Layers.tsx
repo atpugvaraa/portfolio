@@ -2,6 +2,8 @@
 
 import { Record } from "@/views/Record";
 
+import { Roles } from "@/views/Roles";
+
 export type AppIcon = {
   name: string;
   icon: string;
@@ -30,7 +32,7 @@ export const apps = [
   AppIcon({ name: "desarray", icon: "desarray.png" }),
 ];
 export const pixelsSource =
-  'let apps = [\n    AppIcon(name: "cisum", icon: "cisum.jpg", url: "https:\/\/cisum.studio"),\n    AppIcon(name: "Bookmarkd", icon: "bookmarkd.png", isCut: true),\n    AppIcon(name: "ringo", icon: "ringo.png"),\n    AppIcon(name: "Venn", icon: "venn.png", isCut: true),\n    AppIcon(name: "We-Ate", icon: "we-ate.png"),\n    AppIcon(name: "ARMd", icon: "armd.png"),\n    AppIcon(name: "desarray", icon: "desarray.png"),\n]\n\nstruct Pixels: View {\n    var body: some View {\n        VStack {\n            Text("Aarav\\nGupta")\n                .html("h1", ["data-id": "name"])\n            Text("I build for Apple platforms, and learn how they break.")\n                .html("p", ["data-id": "line"])\n            Links()\n            MadeWith()\n            HStack {\n                ForEach(apps, id: \\.name) { app in\n                    AppLink(app: app)\n                }\n                Button("Shake them") {}\n                    .html("button", id: "shake")\n            }\n            .html("nav", class: "apps", ["data-id": "apps", "aria-label": "Apps"])\n            Record()\n        }\n        .html("section", id: "pixels", class: "layer pixels")\n    }\n}';
+  'let apps = [\n    AppIcon(name: "cisum", icon: "cisum.jpg", url: "https:\/\/cisum.studio"),\n    AppIcon(name: "Bookmarkd", icon: "bookmarkd.png", isCut: true),\n    AppIcon(name: "ringo", icon: "ringo.png"),\n    AppIcon(name: "Venn", icon: "venn.png", isCut: true),\n    AppIcon(name: "We-Ate", icon: "we-ate.png"),\n    AppIcon(name: "ARMd", icon: "armd.png"),\n    AppIcon(name: "desarray", icon: "desarray.png"),\n]\n\nstruct Pixels: View {\n    var body: some View {\n        VStack {\n            Text("Aarav\\nGupta")\n                .html("h1", ["data-id": "name"])\n            Text("I build for Apple platforms, and learn how they break.")\n                .html("p", ["data-id": "line"])\n            Links()\n            Roles()\n            MadeWith()\n            HStack {\n                ForEach(apps, id: \\.name) { app in\n                    AppLink(app: app)\n                }\n                Button("Shake them") {}\n                    .html("button", id: "shake")\n            }\n            .html("nav", class: "apps", ["data-id": "apps", "aria-label": "Apps"])\n            Record()\n        }\n        .html("section", id: "pixels", class: "layer pixels")\n    }\n}';
 const research = [
   Research({
     name: "pois0nSword",
@@ -61,6 +63,7 @@ export const Pixels = () => {
         {"I build for Apple platforms, and learn how they break."}
       </p>
       <Links />
+      <Roles />
       <MadeWith />
       <nav className={"apps"} data-id={"apps"} aria-label={"Apps"}>
         {apps.map((app) => (
@@ -79,6 +82,7 @@ export const Links = () => {
   return (
     <nav className={"links"} aria-label={"More about me"}>
       <a href={"/work"}>{"All my work"}</a>
+      <a href={"/resume"}>{"Resume"}</a>
       <a href={"https://github.com/atpugvaraa"}>{"GitHub"}</a>
       <a href={"https://www.linkedin.com/in/atpugvaraa"}>{"LinkedIn"}</a>
       <a href={"https://x.com/atpugvaraa"}>{"X"}</a>

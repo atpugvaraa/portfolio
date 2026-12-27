@@ -15,8 +15,10 @@ html,body{height:100%;overflow:hidden;background:var(--pine);color:var(--ink);fo
 .pixels p{--lift:36;margin-top:clamp(20px,3.4dvh,36px);font-size:clamp(18px,1.7vw,25px);line-height:1.4;max-width:30ch;text-wrap:balance}
 .links{--lift:28;display:flex;flex-wrap:wrap;gap:0 22px;margin-top:clamp(6px,1.4dvh,14px)}
 .pixels .links a{--lift:0;padding:11px 0;font-size:15px;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--apple)}
-.pixels .made{margin-top:4px;margin-bottom:24px;font-size:15px;line-height:1.5;max-width:none;color:#35544a}
+.pixels .made{margin-top:clamp(8px,1.6dvh,18px);margin-bottom:24px;font-size:15px;line-height:1.5;max-width:none;color:#35544a}
 .pixels .made a{--lift:0;font:inherit;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--apple)}
+.roles{--lift:22;list-style:none;padding:0;display:grid;grid-template-columns:auto auto;gap:clamp(8px,1.4dvh,14px) clamp(24px,3vw,48px);margin-top:clamp(4px,1.2dvh,14px);font-size:15px;line-height:1.4}
+.roles b{display:block;font-weight:600}.roles span{color:#35544a}.roles span::after{content:", "}.roles small{font-size:inherit;color:#35544a}
 .apps{--lift:18;display:flex;gap:clamp(12px,1.8vw,28px);margin-top:auto;margin-bottom:clamp(64px,8dvh,84px);transform-style:preserve-3d}
 .pixels a{--lift:56;color:inherit;text-decoration:none;font-size:14px;font-weight:500;text-align:center;-webkit-user-drag:none}
 .pixels a img{display:block;width:clamp(60px,6.4vw,92px);aspect-ratio:1;margin-bottom:8px;border-radius:24%;pointer-events:none}
@@ -35,9 +37,11 @@ html,body{height:100%;overflow:hidden;background:var(--pine);color:var(--ink);fo
 /* While music plays, the page makes room for cisum's record. rearrange() in Record.swift moves the pieces across. */
 .pixels h1{font-size:clamp(64px,min(19vw,21dvh),250px);font-stretch:calc(96% + var(--pull)*18%)}
 .music .pixels h1{font-size:clamp(56px,min(15vw,20dvh),210px);font-stretch:calc(74% + var(--pull)*12%)}
-#song{--lift:6;--disc:min(78dvh,44vw);--sw-font-size-title-2:clamp(15px,calc(var(--disc)*.034),28px);--sw-font-size-body:clamp(12px,calc(var(--disc)*.024),19px);--sw-font-size-footnote:clamp(11px,calc(var(--disc)*.019),14px);
+/* As tall as the page, with the rest of it past the right edge. The song's name on the label always shows. */
+.pixels{--disc:min(100dvh,75vw)}
+#song{--lift:6;--sw-font-size-title-2:clamp(15px,calc(var(--disc)*.034),38px);--sw-font-size-body:clamp(12px,calc(var(--disc)*.024),26px);--sw-font-size-footnote:clamp(11px,calc(var(--disc)*.018),18px);
   position:absolute;inset:0;overflow:hidden;pointer-events:none}
-#song a{--lift:0;position:absolute;top:50%;right:calc(var(--disc)*-.25);width:var(--disc);aspect-ratio:1;margin-top:calc(var(--disc)*-.5);border-radius:50%;background:#0d0d0d;touch-action:none;
+#song a{--lift:0;position:absolute;top:50%;right:calc(var(--disc)*-.31);width:var(--disc);aspect-ratio:1;margin-top:calc(var(--disc)*-.5);border-radius:50%;background:#0d0d0d;touch-action:none;
   visibility:hidden}
 .music #song a{pointer-events:auto}
 #song img{position:absolute;inset:0;width:100%;height:100%;margin:0;border-radius:0}
@@ -142,6 +146,23 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--apple);outline-offs
   .listing>:last-child{display:none}
   .inner{gap:10px;padding-top:20px}#dump button{padding:.5em 0}.below ul{gap:8px}
 }
+@media (min-width:721px){
+  .music .pixels{--room:calc(94vw - var(--disc)*.6)}
+  .music .pixels .made{max-width:calc(var(--room) - var(--disc)*.12)}
+  .music .roles{max-width:calc(var(--room) - var(--disc)*.12)}
+  .music .apps{max-width:var(--room);flex-wrap:wrap;gap:12px calc(var(--room)*.024)}
+  .music .pixels .apps a{font-size:clamp(12px,calc(var(--room)*.0135),14px)}
+  .music .pixels .apps img{width:min(calc(var(--room)/12),92px)}
+  .music #shake{height:min(calc(var(--room)/12),92px)}
+}
+/* Short windows: a smaller name, so everything still fits above the bottom bar. */
+@media (min-width:721px) and (min-height:481px) and (max-height:860px){
+  .pixels{padding-top:4.4dvh}
+  .pixels h1{font-size:clamp(56px,min(19vw,18.5dvh),250px)}
+  .music .pixels h1{font-size:clamp(56px,min(15vw,16.5dvh),210px)}
+  .pixels p{margin-top:2dvh}
+  .pixels .made{margin-top:1.2dvh;margin-bottom:12px}
+}
 /* Phones: the record rises from the bottom and stops at the links, like a disc in a slot. */
 @media (max-width:720px){
   .pixels h1{font-size:min(23vw,15dvh);font-stretch:calc(84% + var(--pull)*20%)}
@@ -150,18 +171,26 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--apple);outline-offs
   .links{gap:0 18px;margin-top:4px}
   .apps{flex-wrap:wrap;gap:14px 18px;margin-bottom:70px}
   .pixels .apps a{font-size:13px}.pixels .apps img{width:64px;margin-bottom:6px}
-  .music .apps{margin:8px 0 0;gap:10px 16px}
+  .roles{grid-template-columns:1fr;gap:2px;margin-top:6px;font-size:13px}.roles li{white-space:nowrap}
+  .roles b{display:inline;margin-right:7px}.roles small,.roles span::after{display:none}
+  .music .apps{margin:8px 0 0;gap:0 9px;flex-wrap:nowrap}.music .apps a span,.music #shake{display:none}
   .music .pixels p{margin-top:12px;font-size:16px}
   .pixels .made,.music .pixels .made{margin:4px 0 12px;font-size:14px}
   .music .pixels .made{margin-bottom:4px}
-  .music .pixels .apps a{font-size:12px}.music .pixels .apps img{width:50px;margin-bottom:4px}
-  #shake{height:64px;font-size:13px}.music #shake{height:50px;font-size:12px}
+  .music .pixels .apps img{width:min(41px,10.6vw);margin:0}
+  #shake{height:64px;font-size:13px}
   #song{--disc:min(88vw,46dvh);--sw-font-size-title-2:16px;--sw-font-size-body:13px;--sw-font-size-footnote:11px;bottom:54px}
   #song a{top:auto;right:auto;margin:0;left:calc(50% - var(--disc)/2);bottom:calc(var(--disc)*-.3)}
 }
-@media (max-width:720px) and (max-height:700px){#song{--disc:37dvh}}
+@media (max-width:380px){.links{gap:0 13px}.pixels .links a{font-size:14px}.pixels .roles{font-size:12px}}
+@media (max-width:720px) and (max-height:700px){
+  #song{--disc:36dvh}
+  .pixels{padding-top:18px}.pixels p{margin-top:10px;font-size:16px}
+  .pixels .apps img{width:52px}.apps{gap:8px 18px}.music .apps{gap:0 9px}
+  #song .words{inset:33% 24% 52.5%}
+}
 @media (min-width:721px) and (max-aspect-ratio:1){.music .pixels .made{max-width:36ch}}
-@media (min-width:721px) and (max-height:480px){.pixels .made{margin:0 0 8px;font-size:13px}.pixels{padding-top:14px}.pixels h1,.music .pixels h1{font-size:50px}.pixels p{margin-top:8px;font-size:16px}.links{margin-top:0}.apps{margin-bottom:48px}.pixels .apps img{width:52px;margin-bottom:4px}}
+@media (min-width:721px) and (max-height:480px){.pixels .made{margin:0 0 8px;font-size:13px}.pixels{padding-top:14px}.pixels h1,.music .pixels h1{font-size:50px}.pixels p{margin-top:8px;font-size:16px}.links{margin-top:0}.roles{position:absolute;top:22px;right:6vw;grid-template-columns:auto;gap:4px;font-size:13px}.roles b{display:inline;margin-right:7px}.roles small,.roles span::after,.music .roles{display:none}.apps{margin-bottom:48px}.pixels .apps img{width:52px;margin-bottom:4px}}
 
 /* The hole in the "p", see Dive.swift */
 #portal{position:fixed;inset:0;z-index:9;background:#ffc9cc;pointer-events:none;visibility:hidden}

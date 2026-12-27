@@ -87,6 +87,11 @@ export const projectGroups: ProjectGroup[] = [
         text: "One native SwiftUI client for my hostel and canteen apps, on a pure-Swift package that also compiles for Android.",
       }),
       Project({
+        name: "addictshun",
+        url: mine("addictshun"),
+        text: "Makes doom-scrolling cost something: it blocks the apps you pick, and 1,000 steps earn five minutes back. Built on Apple’s Screen Time.",
+      }),
+      Project({
         name: "Verdant",
         url: mine("Verdant"),
         text: "Flowers bloom on the grass where you walk. A Minecraft mod written in Swift, with no Gradle.",

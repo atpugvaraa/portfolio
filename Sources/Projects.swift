@@ -30,6 +30,7 @@ let projectGroups: [ProjectGroup] = [
         Project(name: "Bookmarkd", url: mine("Bookmarkd"), text: "An iPhone and iPad app for reading more: one shelf of 3D books, a built-in EPUB and PDF reader, and a search for where to get a book."),
         Project(name: "Venn", url: mine("Venn"), text: "Shows which tasks are worth doing first: answer four yes/no questions and each task lands on a Venn diagram."),
         Project(name: "hosmas", url: mine("hosmas"), text: "One native SwiftUI client for my hostel and canteen apps, on a pure-Swift package that also compiles for Android."),
+        Project(name: "addictshun", url: mine("addictshun"), text: "Makes doom-scrolling cost something: it blocks the apps you pick, and 1,000 steps earn five minutes back. Built on Apple’s Screen Time."),
         Project(name: "Verdant", url: mine("Verdant"), text: "Flowers bloom on the grass where you walk. A Minecraft mod written in Swift, with no Gradle."),
         Project(name: "ARMd", url: mine("ARMd"), text: "Write and run Keil-style ARM7 assembly on a Mac, as native code on Apple Silicon."),
         Project(name: "portless", url: mine("portless"), text: "Gives every local dev server a name instead of a port. Plain C, zero config."),

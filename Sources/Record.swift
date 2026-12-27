@@ -119,7 +119,7 @@ private func spot(_ piece: JS) -> Spot {
 /// Switches the front page between its two layouts and slides every piece from where it is now to where it goes.
 private func rearrange(_ music: Bool) {
     if document.body.classList.contains("music") == JS(music) { return }
-    let pieces = Array(document.querySelectorAll("#pixels>h1,#pixels>p,#pixels>.links,#pixels>.apps>*"))
+    let pieces = Array(document.querySelectorAll("#pixels>h1,#pixels>p,#pixels>.links,#pixels>.roles>li,#pixels>.apps>*"))
     let before = pieces.map { spot($0) }
     for move in moves { move.stop() }
     moves = []
@@ -146,7 +146,7 @@ private func rearrange(_ music: Bool) {
         }
         show(0)
         piece.style.transformOrigin = "0 0"
-        moves.append(Motion.animate(0, 1, type: "spring", bounce: 0, duration: 0.9, delay: i > 3 ? Double(i - 3) * 0.025 : 0,
+        moves.append(Motion.animate(0, 1, type: "spring", bounce: 0, duration: 0.9, delay: i > 7 ? Double(i - 7) * 0.025 : 0,
                                     onUpdate: { (t: JS) in show(Double(t)) }, onComplete: { settle(piece) }))
     }
 }

@@ -13,6 +13,7 @@ struct WorkPage: View {
                 Text("All my work").html("h1")
                 HStack {
                     Link("Back to the page", destination: URL(string: "/")!)
+                    Link("Resume", destination: URL(string: "/resume")!)
                     Link("GitHub", destination: URL(string: "https://github.com/atpugvaraa")!)
                     Link("LinkedIn", destination: URL(string: "https://www.linkedin.com/in/atpugvaraa")!)
                     Link("X", destination: URL(string: "https://x.com/atpugvaraa")!)
@@ -20,6 +21,7 @@ struct WorkPage: View {
                 .html("nav", ["aria-label": "Elsewhere"])
             }
             .html("header")
+            Experience()
             ForEach(projectGroups, id: \.title) { group in
                 VStack {
                     Text(group.title).html("h2")
