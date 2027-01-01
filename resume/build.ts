@@ -3,13 +3,15 @@
 import { $ } from "bun";
 
 $.cwd(import.meta.dir);
-const name = "../public/resume/Aarav_Gupta_Resume";
+const site = `${import.meta.dir}/../next.js-src`;
+const name = `${site}/public/resume/Aarav_Gupta_Resume`;
 const tex = await Bun.file(`${import.meta.dir}/resume.tex`).text();
 const words = tex.slice(tex.indexOf("\\begin{document}") + 16, tex.indexOf("\\end{document}"));
 const styled = async (file: string) => new Response((await Bun.file(`${import.meta.dir}/${file}`).text()) + "\n" + words);
 
-await $`tectonic --chatter minimal --outdir ../.data/resume resume.tex`;
-await $`cp ../.data/resume/resume.pdf ${name}.pdf`;
+await $`mkdir -p .build`;
+await $`tectonic --chatter minimal --outdir .build resume.tex`;
+await $`cp .build/resume.pdf ${name}.pdf`;
 await $`pandoc -f latex -t docx -o ${name}.docx < ${await styled("word.tex")}`;
 await $`pandoc -f latex -t plain --wrap=none -o ${name}.txt < ${await styled("word.tex")}`;
 const html = (await $`pandoc -f latex -t html --wrap=none --shift-heading-level-by=1 < ${await styled("web.tex")}`.text())
@@ -23,5 +25,5 @@ const roles = experience.split('class="unnumbered role"').slice(1).map((role) =>
   return { title, dates, company: company.split(" | ")[0], place, points };
 });
 if (!roles.length || roles.some((role) => !role.place || !role.points.length)) throw new Error("Couldn't read the roles under Experience");
-await Bun.write(`${import.meta.dir}/../src/resume.json`, JSON.stringify({ html, roles }, null, 2) + "\n");
+await Bun.write(`${site}/src/resume.json`, JSON.stringify({ html, roles }, null, 2) + "\n");
 console.log(`Built the PDF, Word, text and web versions (${roles.length} roles)`);

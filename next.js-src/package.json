@@ -6,8 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "resume": "bun resume/build.ts",
-    "backup": "bun backup/build.ts && bunx wrangler@4 pages deploy .backup --project-name atpugvaraa --branch main"
+    "backup": "bun cloudflare/build.ts && bunx wrangler@4 pages deploy .backup --project-name atpugvaraa --branch main"
   },
   "dependencies": {
     "@fontsource-variable/anybody": "^6.0.1",

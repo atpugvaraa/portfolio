@@ -4,5 +4,5 @@ import PackageDescription
 let package = Package(
     name: "Portfolio",
     platforms: [.macOS(.v14)],
-    targets: [.target(name: "Portfolio", path: "Sources", swiftSettings: [.defaultIsolation(MainActor.self)])]
+    targets: [.target(name: "Portfolio", path: ".", swiftSettings: [.defaultIsolation(MainActor.self)])]
 )

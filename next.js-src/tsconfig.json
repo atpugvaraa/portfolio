@@ -35,8 +35,8 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
-  "exclude": ["resume", "backup", 
+  "exclude": [
     "node_modules",
-    ".build"
+    "cloudflare"
   ]
 }

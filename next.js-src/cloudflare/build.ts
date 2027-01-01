@@ -15,7 +15,7 @@ try {
   await $`cp -R ${join(copy, 'out')} ${out}`;
 } finally { await rm(copy, { recursive: true, force: true }); }
 
-await $`cp backup/worker.js ${out}/_worker.js`;
+await $`cp cloudflare/worker.js ${out}/_worker.js`;
 await Bun.write(`${out}/_routes.json`, JSON.stringify({ version: 1, include: ['/api/*'], exclude: [] }));
 // Search engines should only list the real address.
 await Bun.write(`${out}/_headers`, '/*\n  X-Robots-Tag: noindex\n');

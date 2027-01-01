@@ -1,0 +1,4 @@
+{
+  "sources": "swift.js-src",
+  "output": "next.js-src"
+}
