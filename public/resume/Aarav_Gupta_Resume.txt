@@ -52,6 +52,10 @@ Ora Browser | Swift, SwiftUI, AppKit | 2.2k-star macOS browser | Merged PRs
 
 - Merged 7 PRs: macOS 14 WindowDragGesture backport, sandboxed extension imports, a favicon crash fix.
 
+Portal | Swift, SwiftUI, UIKit | 1.3k-star SwiftUI transitions package | Merged PR
+
+- Fixed shared elements landing 86% short on iOS 18 back swipes; shipped in 7.3.0 with regression tests.
+
 Projects
 
 cisum | Cross-platform music streaming client | GitHub | TestFlight

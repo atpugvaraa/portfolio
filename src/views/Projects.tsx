@@ -152,6 +152,11 @@ export const projectGroups: ProjectGroup[] = [
     title: "Open source",
     projects: [
       Project({
+        name: "Portal",
+        url: "https://github.com/Aeastr/Portal/pull/84",
+        text: "A 1.3k-star SwiftUI package for shared element transitions. I fixed elements falling behind the page when you swipe back, and it shipped in 7.3.0.",
+      }),
+      Project({
         name: "Ora Browser",
         url: "https://github.com/the-ora/browser/pulls?q=is%3Apr+author%3Aatpugvaraa+is%3Amerged",
         text: "7 merged pull requests to a macOS browser, including a macOS 14 window-dragging backport and a favicon crash fix.",
